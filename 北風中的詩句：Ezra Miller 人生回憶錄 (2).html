@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>北風中的詩句：Ezra Miller 人生回憶錄</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #14211d;
+      --bg-panel: #1c2e28;
+      --parchment: #f7f2e6;
+      --parchment-2: #efe8d8;
+      --ink: #242c28;
+      --ink-sub: #58625d;
+      --brass: #b89554;
+      --brass-light: #d6b67c;
+    }
+
+    body {
+      font-family: 'Noto Serif TC', serif;
+      background-color: var(--bg-deep);
+      color: #ede7db;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(38, 72, 62, 0.4), transparent 50%),
+        radial-gradient(circle at 85% 100%, rgba(184, 149, 84, 0.12), transparent 50%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    }
+
+    .reading-card {
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-2) 100%);
+      color: var(--ink);
+      border: 1px solid rgba(184, 149, 84, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(184, 149, 84, 0.08);
+    }
+
+    .timeline-item {
+      border-left: 2px solid rgba(184, 149, 84, 0.5);
+      padding-left: 0.85rem;
+      position: relative;
+      animation: slideUp 0.35s ease-out forwards;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 0.45rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--brass);
+      border: 1px solid var(--parchment);
+    }
+
+    .timeline-item.is-turning::before {
+      background: #1c2e28;
+      border: 2px solid var(--brass);
+      width: 10px;
+      height: 10px;
+      left: -6px;
+    }
+
+    .monologue {
+      border-left: 3px solid var(--brass);
+      background: rgba(28, 46, 40, 0.07);
+      padding: 0.7rem 0.9rem;
+      margin: 0.75rem 0;
+      color: #323c38;
+      font-style: italic;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .ezra-quote {
+      border-left: 3px solid #1c2e28;
+      background: rgba(28, 46, 40, 0.11);
+      padding: 0.75rem 0.95rem;
+      margin: 0.75rem 0;
+      color: #162621;
+      font-weight: 600;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .choice-btn {
+      background: linear-gradient(180deg, #1f332c 0%, #16241f 100%);
+      border: 1px solid rgba(184, 149, 84, 0.5);
+      color: #f5f0e4;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover {
+      border-color: var(--brass-light);
+      background: linear-gradient(180deg, #274037 0%, #1a2c26 100%);
+      transform: translateY(-1px);
+    }
+    .choice-btn:active { transform: translateY(0); }
+
+    .ctrl-btn {
+      background: #1c2e28;
+      border: 1px solid rgba(184, 149, 84, 0.4);
+      color: #f2ece0;
+      transition: all 0.16s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--brass-light); background: #243b33; }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .tab-btn {
+      border-bottom: 2px solid transparent;
+      color: #9ba8a3;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      border-bottom-color: var(--brass);
+      color: #f7f2e6;
+      font-weight: 600;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: slideUp 0.35s ease-out forwards; }
+
+    @keyframes rainDrop {
+      0% { transform: translateY(-16px) translateX(4px); opacity: 0; }
+      20% { opacity: 0.55; }
+      100% { transform: translateY(190px) translateX(-10px); opacity: 0; }
+    }
+    .rain { animation: rainDrop 1.15s linear infinite; }
+
+    @keyframes emberFloat {
+      0% { transform: translateY(175px) translateX(0); opacity: 0; }
+      25% { opacity: 0.8; }
+      100% { transform: translateY(-12px) translateX(16px); opacity: 0; }
+    }
+    .ember { animation: emberFloat 3.1s ease-out infinite; }
+
+    @keyframes leafDrift {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.65; }
+      100% { transform: translateY(185px) translateX(-35px) rotate(160deg); opacity: 0; }
+    }
+    .leaf { animation: leafDrift 4.6s linear infinite; }
+
+    @keyframes sharkGlide {
+      0% { transform: translateX(-130px); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.6; }
+      100% { transform: translateX(850px); opacity: 0; }
+    }
+    .shark { animation: sharkGlide 15s linear infinite; }
+
+    @keyframes lampPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 0.95; }
+    }
+    .lamp { animation: lampPulse 3.6s ease-in-out infinite; }
+
+    @keyframes steamRise {
+      0% { transform: translateY(4px) scaleX(0.95); opacity: 0; }
+      35% { opacity: 0.55; }
+      100% { transform: translateY(-18px) scaleX(1.1); opacity: 0; }
+    }
+    .steam { animation: steamRise 3.2s ease-out infinite; }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(18px); opacity: 0; }
+      25% { opacity: 0.55; }
+      100% { transform: translateY(-130px); opacity: 0; }
+    }
+    .bubble { animation: bubbleRise 4.8s ease-in infinite; }
+
+    @keyframes dustFloat {
+      0%, 100% { transform: translate(0, 0); opacity: 0.25; }
+      50% { transform: translate(8px, -10px); opacity: 0.7; }
+    }
+    .dust { animation: dustFloat 5.2s ease-in-out infinite; }
+
+    @keyframes fireflyGlow {
+      0%, 100% { opacity: 0.15; transform: translate(0, 0); }
+      50% { opacity: 0.85; transform: translate(6px, -6px); }
+    }
+    .firefly { animation: fireflyGlow 3.8s ease-in-out infinite; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(184, 149, 84, 0.45); border-radius: 99px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#b89554]/30 selection:text-[#242c28]">
+
+  <!-- ==================== TITLE SCREEN ==================== -->
+  <div id="title-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-[520px] w-full bg-[#1c2e28]/95 border border-[#b89554]/50 rounded-2xl p-6 sm:p-8 shadow-2xl text-center space-y-5 fade-in">
+      <!-- Subtle Title SVG Illustration -->
+      <div class="w-full h-32 rounded-xl overflow-hidden border border-[#b89554]/35 bg-[#14211d] relative">
+        <div id="title-scene-svg" class="w-full h-full"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1c2e28]/90 via-transparent to-transparent"></div>
+      </div>
+
+      <div class="space-y-1.5">
+        <p class="text-[11px] tracking-[0.26em] text-[#b89554] uppercase font-display">VERSES IN THE NORTH WIND</p>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-wider text-[#f7f2e6]">北風中的詩句</h1>
+        <p class="text-xs sm:text-sm text-[#d6b67c] tracking-widest">Ezra Miller 人生回憶錄與莊園執勤模擬</p>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[#dcd6c9] leading-relaxed">
+        從北愛爾蘭的多雨街巷，到替 C小姐打理猛獸園林的十載光陰。<br>
+        陪他走過六十五年的自動時間軸回憶，再於今日清晨接手莊園的日常執勤。
+      </p>
+
+      <div class="space-y-2.5 pt-1 max-w-xs mx-auto">
+        <button id="btn-title-continue" onclick="continueAutoSave()" class="hidden choice-btn w-full py-3 px-4 rounded-xl text-sm font-semibold tracking-wider">
+          ▶ 繼續上次進度
+        </button>
+        <button onclick="startNewGame(true)" class="choice-btn w-full py-3 px-4 rounded-xl text-sm font-semibold tracking-wider">
+          📖 開始新回憶
+        </button>
+        <button id="btn-title-free" onclick="openFreeDutyFromTitle()" class="hidden choice-btn w-full py-3 px-4 rounded-xl text-sm font-semibold tracking-wider">
+          🌿 進入自由執勤模式
+        </button>
+        <button onclick="openModal('saves')" class="choice-btn w-full py-3 px-4 rounded-xl text-sm font-semibold tracking-wider">
+          💾 讀取／匯入存檔
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-white/10 text-[11px] text-[#a6b5b0] tracking-wider">
+        第一階段：0–65 歲自動時間軸　｜　第二階段：65 歲手動執勤
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN GAME SCREEN ==================== -->
+  <div id="game-screen" class="hidden max-w-[560px] mx-auto px-3 py-3 sm:py-4 flex-col min-h-screen">
+
+    <!-- Compact Top Toolbar -->
+    <header class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#b89554]/25">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <h2 class="text-sm font-bold tracking-wider text-[#f7f2e6] truncate">北風中的詩句</h2>
+          <span id="phase-pill" class="text-[10px] px-1.5 py-0.5 rounded bg-[#1c2e28] border border-[#b89554]/40 text-[#d6b67c] shrink-0">回憶篇</span>
+        </div>
+        <p id="era-badge" class="text-[11px] text-[#c9c2b4] truncate">0 歲・北愛爾蘭</p>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-audio" onclick="toggleAudio()" class="px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#1c2e28] hover:border-[#b89554] text-xs text-[#ede7db] transition" title="環境音開關">
+          🔇
+        </button>
+        <button onclick="openModal('manual')" class="px-2.5 py-1.5 rounded-lg border border-[#b89554]/50 bg-[#1c2e28] hover:border-[#d6b67c] text-xs text-[#f7f2e6] transition">
+          📘 <span class="hidden sm:inline">手冊</span>
+        </button>
+        <button onclick="openModal('saves')" class="px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#1c2e28] hover:border-[#b89554] text-xs text-[#ede7db] transition">
+          💾
+        </button>
+        <button onclick="returnToTitle()" class="px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#14211d] hover:border-[#b89554] text-xs text-[#cfd8d5] transition" title="返回標題">
+          ⌂
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Dynamic SVG Scene Banner -->
+    <section class="mb-2.5">
+      <div id="scene-wrapper" class="relative w-full h-28 sm:h-36 rounded-xl overflow-hidden border border-[#b89554]/40 shadow-lg bg-[#14211d] transition-all duration-300">
+        <div id="scene-svg" class="w-full h-full"></div>
+        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 py-1.5 flex items-end justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="scene-title" class="text-xs tracking-widest text-[#f7f2e6]/95 font-semibold truncate">北愛爾蘭雨巷</span>
+            <span id="soundscape-tag" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-black/55 border border-[#b89554]/45 text-[#d6b67c] shrink-0">♪ 細雨北風</span>
+          </div>
+          <button onclick="toggleSceneBanner()" class="text-[10px] px-2 py-0.5 rounded bg-black/50 border border-white/20 text-[#d6b67c] hover:bg-black/70 transition shrink-0">
+            收合場景 ▲
+          </button>
+        </div>
+      </div>
+      <div id="scene-collapsed-bar" class="hidden flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#1c2e28] border border-[#b89554]/30 text-xs">
+        <span id="scene-title-mini" class="text-[#d6b67c] truncate">場景：北愛爾蘭雨巷</span>
+        <button onclick="toggleSceneBanner()" class="text-[11px] text-[#f7f2e6] underline shrink-0 ml-2">展開場景 ▼</button>
+      </div>
+    </section>
+
+    <!-- Compact Stats Bar -->
+    <section id="stats-bar" class="grid grid-cols-3 gap-1.5 mb-2.5"></section>
+
+    <!-- ==================== PHASE 1: AUTO TIMELINE VIEW ==================== -->
+    <section id="timeline-view" class="hidden flex-1 flex-col min-h-0">
+      <div class="reading-card rounded-xl flex-1 flex flex-col overflow-hidden relative">
+        <div class="px-4 py-2.5 border-b border-[#b89554]/35 flex items-center justify-between bg-[#f2ecdd]/80 shrink-0">
+          <span class="text-xs font-bold text-[#1c2e28] tracking-wider">人生時間軸（0 歲 → 65 歲）</span>
+          <span id="timeline-keepsake-count" class="text-[11px] text-[#58625d]">珍藏：0 / 8</span>
+        </div>
+
+        <!-- Scrollable Log -->
+        <div id="timeline-scroll" class="p-4 space-y-4 overflow-y-auto flex-1 max-h-[54vh] sm:max-h-[58vh]" onscroll="handleTimelineScroll()">
+        </div>
+
+        <!-- Back to latest pill -->
+        <button id="btn-scroll-bottom" onclick="scrollTimelineToBottom(true)" class="hidden absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-[#1c2e28] border border-[#b89554] text-[#f7f2e6] text-xs shadow-lg">
+          ↓ 回到最新
+        </button>
+      </div>
+
+      <!-- Inline Turning-Point Choices OR Transition Card -->
+      <div id="timeline-action-area" class="mt-2.5 space-y-2"></div>
+
+      <!-- Fixed Playback Controls -->
+      <div id="timeline-controls" class="mt-2.5 p-2 rounded-xl bg-[#1c2e28] border border-[#b89554]/35 flex items-center justify-between gap-2">
+        <button id="btn-play-pause" onclick="toggleTimelinePlay()" class="ctrl-btn px-3 py-2 rounded-lg text-xs font-semibold flex-1">
+          ⏸ 暫停
+        </button>
+        <button id="btn-speed" onclick="cycleSpeed()" class="ctrl-btn px-3 py-2 rounded-lg text-xs flex-1">
+          速度：適中 (1.6s)
+        </button>
+        <button id="btn-step-next" onclick="stepTimelineManual()" class="ctrl-btn px-3 py-2 rounded-lg text-xs flex-1">
+          ⏭ 下一條
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PHASE 2 & 3: MANUAL DUTY / ENDING / FREE VIEW ==================== -->
+    <section id="manual-view" class="hidden flex-1 flex-col">
+      <main class="reading-card rounded-xl p-4 sm:p-6 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2 border-b border-[#b89554]/35 pb-2.5 mb-3.5">
+            <h3 id="manual-heading" class="text-base sm:text-lg font-bold text-[#1c2e28] leading-snug">班次一｜09:00 鯊魚館早班</h3>
+            <span id="manual-keepsake-count" class="text-[11px] text-[#58625d] shrink-0 pt-0.5">珍藏：0 / 8</span>
+          </div>
+
+          <div id="manual-story" class="text-[15px] leading-relaxed text-[#242c28] space-y-3 fade-in"></div>
+
+          <!-- Keepsake Unlock Banner -->
+          <div id="keepsake-banner" class="hidden mt-4 p-3 rounded-lg bg-[#1c2e28] text-[#f7f2e6] border border-[#b89554]/60 flex items-center gap-2.5 fade-in">
+            <span class="text-base shrink-0">🗝️</span>
+            <div class="text-xs">
+              <div class="text-[#d6b67c] font-bold">收錄回憶珍藏</div>
+              <div id="keepsake-banner-text"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="manual-choices" class="mt-5 pt-4 border-t border-[#b89554]/35 space-y-2"></div>
+      </main>
+    </section>
+
+  </div>
+
+  <!-- Global Toast -->
+  <div id="global-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-xl bg-[#1c2e28] border border-[#b89554] text-[#f7f2e6] text-xs shadow-2xl fade-in max-w-[90vw] text-center"></div>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3" onclick="closeModalBackdrop(event)">
+    <div class="bg-[#182621] border border-[#b89554]/50 rounded-2xl max-w-xl w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+      <div class="px-4 py-3 border-b border-[#b89554]/25 flex items-center justify-between bg-[#131e1a] shrink-0">
+        <h3 id="modal-title" class="text-sm sm:text-base font-bold text-[#d6b67c] tracking-wider">標題</h3>
+        <button onclick="closeModal()" class="text-[#ede7db]/75 hover:text-white text-xl leading-none px-2 py-0.5 rounded-lg hover:bg-white/10 transition">&times;</button>
+      </div>
+      <div id="modal-tabs" class="hidden px-4 pt-2 bg-[#15221e] border-b border-white/10 flex gap-3.5 overflow-x-auto text-xs shrink-0"></div>
+      <div id="modal-body" class="p-4 overflow-y-auto text-xs sm:text-sm text-[#ede7db] space-y-3.5 leading-relaxed flex-1"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PURE WEB AUDIO API SCENE-AWARE SOUNDSCAPE (DEFAULT MUTED, SMOOTH FADE)
+       ========================================================================= */
+    const SOUNDSCAPE_CONFIG = {
+      cover_study:      { label: '清晨微風', freq: 340, q: 0.7, vol: 0.065, lfoRate: 0.14, lfoDepth: 50 },
+      duty_room:        { label: '清晨微風', freq: 360, q: 0.7, vol: 0.065, lfoRate: 0.15, lfoDepth: 55 },
+      northern_ireland: { label: '細雨北風', freq: 720, q: 0.5, vol: 0.085, lfoRate: 0.22, lfoDepth: 110 },
+      battlefield:      { label: '低頻遠風', freq: 185, q: 1.1, vol: 0.09,  lfoRate: 0.11, lfoDepth: 40 },
+      winter_drift:     { label: '冬巷北風', freq: 460, q: 1.3, vol: 0.08,  lfoRate: 0.18, lfoDepth: 130 },
+      manor_gate:       { label: '暮風林聲', freq: 390, q: 0.8, vol: 0.075, lfoRate: 0.16, lfoDepth: 85 },
+      shark_tank_dusk:  { label: '深水水聲', freq: 210, q: 1.6, vol: 0.095, lfoRate: 0.28, lfoDepth: 65 },
+      shark_tank_morning:{ label: '清澈水聲', freq: 290, q: 1.3, vol: 0.085, lfoRate: 0.34, lfoDepth: 75 },
+      komodo_enclosure: { label: '恆溫低鳴', freq: 155, q: 1.8, vol: 0.08,  lfoRate: 0.09, lfoDepth: 20 },
+      croc_swamp:       { label: '溫室水滴', freq: 520, q: 0.9, vol: 0.075, lfoRate: 0.26, lfoDepth: 95 },
+      manor_night:      { label: '夜風蟲鳴', freq: 310, q: 0.9, vol: 0.07,  lfoRate: 0.20, lfoDepth: 50 }
+    };
+
+    let audioCtx = null;
+    let audioGain = null;
+    let audioFilter = null;
+    let lfoOsc = null;
+    let lfoGain = null;
+    let audioRunning = false;
+    let currentSceneKey = 'duty_room';
+
+    function initAudioEngine() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + (0.025 * white)) / 1.025;
+        lastOut = data[i];
+        data[i] *= 2.4;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+
+      audioFilter = audioCtx.createBiquadFilter();
+      audioFilter.type = 'lowpass';
+      audioFilter.frequency.value = 340;
+      audioFilter.Q.value = 0.8;
+
+      lfoOsc = audioCtx.createOscillator();
+      lfoOsc.type = 'sine';
+      lfoOsc.frequency.value = 0.16;
+
+      lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = 60;
+
+      lfoOsc.connect(lfoGain);
+      lfoGain.connect(audioFilter.frequency);
+
+      audioGain = audioCtx.createGain();
+      audioGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+
+      noise.connect(audioFilter);
+      audioFilter.connect(audioGain);
+      audioGain.connect(audioCtx.destination);
+
+      noise.start();
+      lfoOsc.start();
+    }
+
+    function applySoundscape(sceneKey) {
+      currentSceneKey = sceneKey || 'duty_room';
+      const cfg = SOUNDSCAPE_CONFIG[currentSceneKey] || SOUNDSCAPE_CONFIG.duty_room;
+      const tag = document.getElementById('soundscape-tag');
+      if (tag) {
+        tag.textContent = `♪ ${cfg.label}`;
+        tag.classList.toggle('hidden', !audioRunning);
+      }
+      if (!audioRunning || !audioCtx || !audioFilter || !audioGain) return;
+      const now = audioCtx.currentTime;
+      audioFilter.frequency.cancelScheduledValues(now);
+      audioFilter.frequency.setTargetAtTime(cfg.freq, now, 0.45);
+      audioFilter.Q.setTargetAtTime(cfg.q, now, 0.45);
+      lfoOsc.frequency.setTargetAtTime(cfg.lfoRate, now, 0.45);
+      lfoGain.gain.setTargetAtTime(cfg.lfoDepth, now, 0.45);
+      audioGain.gain.cancelScheduledValues(now);
+      audioGain.gain.setTargetAtTime(cfg.vol, now, 0.45);
+    }
+
+    function toggleAudio() {
+      const btn = document.getElementById('btn-audio');
+      try {
+        initAudioEngine();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (!audioRunning) {
+          audioRunning = true;
+          btn.textContent = '🔊';
+          applySoundscape(currentSceneKey);
+          const cfg = SOUNDSCAPE_CONFIG[currentSceneKey] || SOUNDSCAPE_CONFIG.duty_room;
+          showToast(`已開啟環境音：${cfg.label}`);
+        } else {
+          audioRunning = false;
+          audioGain.gain.cancelScheduledValues(now);
+          audioGain.gain.setTargetAtTime(0.0001, now, 0.25);
+          btn.textContent = '🔇';
+          const tag = document.getElementById('soundscape-tag');
+          if (tag) tag.classList.add('hidden');
+          showToast('已靜音');
+        }
+      } catch (e) {
+        showToast('此瀏覽器不支援環境音合成');
+      }
+    }
+
+    /* =========================================================================
+       2. DATA: 8 KEEPSAKES (NO BEAST CODES, NO HEIGHT) & 17 BEASTS DIRECTORY
+       ========================================================================= */
+    const KEEPSAKES = {
+      ticket: {
+        id: 'ticket', name: '褪色的北愛爾蘭車票', era: '20 歲・參軍離家', icon: '🎫',
+        clue: '在 20 歲參軍離家時回頭看一眼父母即可解鎖。',
+        desc: '印著多雨小鎮站名的舊車票。年輕時嘴硬不肯留軟話，卻在臨行前悄悄把回程票根收進了胸口口袋。'
+      },
+      discharge: {
+        id: 'discharge', name: '折好的退伍令', era: '27 歲・硝煙散盡', icon: '🪖',
+        clue: '在 27 歲醫院石階直面往後人生即可解鎖。',
+        desc: '沒有儀式便領回來的紙頁。那場交火帶走了他的雙手，也在胸口與肩背留下永遠不會消失的舊疤。'
+      },
+      jobnote: {
+        id: 'jobnote', name: '磨損的求職便條', era: '38 歲・漫長北風', icon: '📄',
+        clue: '在 38 歲漫長北風中學會開口前先停一拍即可解鎖。',
+        desc: '邊角被臂彎壓得起毛的便條。二十餘年的冷眼沒把他吹垮，倒讓他懂得了體諒別人的窘迫。'
+      },
+      sleeve_glasses: {
+        id: 'sleeve_glasses', name: '改裝前臂通行護套與單邊眼鏡', era: '55 歲・秋', icon: '🧐',
+        clue: '在 55 歲遇見 C小姐並留下時解鎖。',
+        desc: 'C小姐讓人替他配的單邊眼鏡，以及縫在深棕色前臂護套上的感應卡，讓他不必仰賴他人便能順暢巡視全園。'
+      },
+      trousers: {
+        id: 'trousers', name: '備品櫃裡的備用西裝褲', era: '60 歲・新秘書入職', icon: '👖',
+        clue: '在 60 歲替 Gia 常備西裝褲時解鎖。',
+        desc: '常年放在巨蜥區備品櫃裡的修長版型西裝褲。Gia 運氣好到從沒被咬傷，但褲腳總是難逃科莫多巨蜥 Ozymandias 的熱情。'
+      },
+      dutybook: {
+        id: 'dutybook', name: '晨風裡的執勤簿', era: '65 歲・今日清晨', icon: '📒',
+        clue: '完成 0 至 65 歲回憶時間軸即可解鎖。',
+        desc: '紙角常被前臂輕輕壓出折痕的厚執勤簿，記錄著莊園十年的安穩，也正要寫下今天的新一頁。'
+      },
+      serum: {
+        id: 'serum', name: '未啟封的抗毒血清標籤', era: '班次二・巨蜥圍場', icon: '💉',
+        clue: '完成週四 11:00 巨蜥圍場執勤解鎖。',
+        desc: '每週核對效期的巨蜥抗毒血清與緊急止血包備品標籤。Ezra 總是確認妥當，也盼著它們永遠不必啟封。'
+      },
+      teacup: {
+        id: 'teacup', name: '黃昏十公尺外的茶杯印', era: '班次四・黃昏深水缸', icon: '🌊',
+        clue: '完成週四 17:30 黃昏深水缸執勤解鎖。',
+        desc: '傍晚深水缸十公尺外安靜的守候。不需要多餘的言語，只要退在適當的距離守著，便是最長久的忠誠。'
+      }
+    };
+
+    // 手冊檔案完整保留官方編號
+    const BEASTS = [
+      { code: 'C-01', name: 'Caesar', type: '雄性灣鱷', desc: '體型最大的雄性灣鱷，領地意識極強，與 C-02 共處一區。' },
+      { code: 'C-02', name: 'Cleopatra', type: '雌性灣鱷', desc: '雌性灣鱷，與 C-01 共處一區，性情沉穩。' },
+      { code: 'C-03', name: 'Brutus', type: '年輕雄鱷', desc: '性格兇猛，有挑戰 C-01 地位的傾向；餵食時需確保弱勢個體也能進食。' },
+      { code: 'C-04', name: 'Cassius', type: '小型雄鱷', desc: '體型較小，行動狡猾，暗戀 C-02。' },
+      { code: 'C-05 至 C-10', name: '尼羅鱷小團體（共6條）', type: '尼羅鱷群體', desc: '獨立水域飼養，編號五至十。不喜歡長太醜的人餵食，不然不肯吃。' },
+      { code: 'S-01', name: 'Jaws', type: '大白鯊', desc: '飼養於符合國際標準的巨型海水生態缸中，僅供觀賞，需單獨投餵。' },
+      { code: 'S-02', name: 'Neptune', type: '虎鯊', desc: '與 S-01 隔離飼養，固定由 Ezra 親自用手肘操作滑道餵食。' },
+      { code: 'S-03', name: 'Triton', type: '公牛鯊', desc: '脾氣很大，餵食時需留意衝撞行為，一定要美女餵才肯吃飯。' },
+      { code: 'S-04 & S-05', name: '黑鰭礁鯊情侶（共2條）', type: '黑鰭礁鯊', desc: '體型較小，活躍度高，成雙成對游動的情侶。' },
+      { code: 'K-01', name: 'Ozymandias', type: '成年雄性科莫多巨蜥', desc: '恆溫恆濕圍場，行動遲緩但極具威脅；喜歡頂人屁股咬人褲子（Gia 匯報時需確認已關入內室）。' },
+      { code: 'A-01', name: 'Basilisk', type: '雌性森蚺', desc: '體長超過 7 公尺，熱帶雨林生態溫室。懶，多半盤踞水邊不動；進食後 48 小時嚴禁進入。' }
+    ];
+
+    /* =========================================================================
+       3. DYNAMIC SVG SCENES (BESPOKE SCENES FOR EVERY STAGE & COVER)
+       ========================================================================= */
+    function renderSceneSVG(key) {
+      const map = {
+        cover_study: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="gCovBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#15231e"/><stop offset="60%" stop-color="#22362e"/><stop offset="100%" stop-color="#121c18"/></linearGradient>
+              <linearGradient id="gCovSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5d996" stop-opacity="0.34"/><stop offset="100%" stop-color="#f5d996" stop-opacity="0"/></linearGradient>
+              <linearGradient id="gDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a2318"/><stop offset="100%" stop-color="#21120b"/></linearGradient>
+            </defs>
+            <rect width="800" height="220" fill="url(#gCovBg)"/>
+            <!-- Tall sunlit study window -->
+            <path d="M52,170 L52,44 A54,54 0 0,1 160,44 L160,170 Z" fill="#f5dca0" fill-opacity="0.16" stroke="#b89554" stroke-opacity="0.55" stroke-width="2"/>
+            <line x1="106" y1="10" x2="106" y2="170" stroke="#b89554" stroke-opacity="0.35" stroke-width="1.5"/>
+            <line x1="52" y1="95" x2="160" y2="95" stroke="#b89554" stroke-opacity="0.35" stroke-width="1.5"/>
+            <!-- Slanted golden sunlight rays -->
+            <polygon points="62,28 158,28 455,195 215,195" fill="url(#gCovSun)"/>
+            <!-- Drifting dust motes -->
+            <circle class="dust" cx="195" cy="72" r="2" fill="#f7e2ad"/>
+            <circle class="dust" style="animation-delay:1.4s" cx="255" cy="108" r="1.6" fill="#f7e2ad"/>
+            <circle class="dust" style="animation-delay:2.6s" cx="310" cy="84" r="1.8" fill="#f7e2ad"/>
+            <!-- Mahogany desk -->
+            <rect x="0" y="162" width="800" height="58" fill="url(#gDesk)"/>
+            <line x1="0" y1="162" x2="800" y2="162" stroke="#b89554" stroke-opacity="0.4" stroke-width="1.5"/>
+            <!-- Open cream-paged memoir logbook -->
+            <path d="M275,176 Q335,164 395,174 Q455,164 515,176 L505,198 Q450,187 395,196 Q340,187 285,198 Z" fill="#f4ecd9" stroke="#b89554" stroke-width="1.2"/>
+            <line x1="395" y1="174" x2="395" y2="196" stroke="#8a7248" stroke-width="1.2"/>
+            <!-- Golden monocle on fine chain -->
+            <circle cx="548" cy="182" r="12" fill="#f7e8c0" fill-opacity="0.16" stroke="#d6b67c" stroke-width="2"/>
+            <path d="M560,184 Q585,196 606,184 Q625,174 638,188" fill="none" stroke="#d6b67c" stroke-width="1.1" stroke-dasharray="2 2"/>
+            <!-- Porcelain teacup & saucer with amber black tea and rising steam -->
+            <ellipse cx="215" cy="184" rx="34" ry="7" fill="#ebe3d0"/>
+            <path d="M192,154 L238,154 L232,180 Q215,186 198,180 Z" fill="#f7f2e6" stroke="#c8bda5" stroke-width="1"/>
+            <ellipse cx="215" cy="154" rx="23" ry="5" fill="#9c4f1d"/>
+            <path d="M236,160 C248,160 248,174 234,174" fill="none" stroke="#f7f2e6" stroke-width="2.5"/>
+            <path class="steam" d="M208,144 Q203,132 210,122" fill="none" stroke="#f7f2e6" stroke-width="1.6" stroke-linecap="round"/>
+            <path class="steam" style="animation-delay:1.5s" d="M222,142 Q227,130 220,118" fill="none" stroke="#f7f2e6" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Deep-crimson rose with stem and leaves beside the book -->
+            <path d="M590,188 Q645,180 715,172" fill="none" stroke="#3d6b45" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M645,180 Q658,166 672,174 Q660,185 645,180 Z" fill="#325c3a"/>
+            <path d="M622,184 Q612,196 630,194 Q635,188 622,184 Z" fill="#2c5233"/>
+            <g transform="translate(585,186)">
+              <circle cx="0" cy="0" r="11" fill="#7d1f2b"/>
+              <path d="M-7,-3 Q0,-12 8,-2 Q4,8 -7,-3 Z" fill="#a82c3b"/>
+              <path d="M-4,-1 Q1,-6 5,0 Q1,5 -4,-1 Z" fill="#d6b67c" opacity="0.5"/>
+            </g>
+          </svg>
+        `,
+        duty_room: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="gDutyBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#162420"/><stop offset="60%" stop-color="#233932"/><stop offset="100%" stop-color="#121d19"/></linearGradient>
+              <linearGradient id="gDutySun" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5dca0" stop-opacity="0.28"/><stop offset="100%" stop-color="#f5dca0" stop-opacity="0"/></linearGradient>
+              <linearGradient id="gDutyDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#362419"/><stop offset="100%" stop-color="#1f140d"/></linearGradient>
+            </defs>
+            <rect width="800" height="220" fill="url(#gDutyBg)"/>
+            <!-- Twin tall arched windows with soft distant rounded garden treetops -->
+            <g>
+              <path d="M90,168 L90,62 A62,62 0 0,1 214,62 L214,168 Z" fill="#2b453d" stroke="#b89554" stroke-opacity="0.45" stroke-width="2"/>
+              <circle cx="122" cy="146" r="24" fill="#1e332b"/><circle cx="164" cy="142" r="28" fill="#192c25"/><circle cx="196" cy="150" r="20" fill="#1e332b"/>
+              <line x1="152" y1="22" x2="152" y2="168" stroke="#b89554" stroke-opacity="0.32" stroke-width="1.5"/>
+              <line x1="90" y1="104" x2="214" y2="104" stroke="#b89554" stroke-opacity="0.32" stroke-width="1.5"/>
+            </g>
+            <g>
+              <path d="M276,168 L276,62 A62,62 0 0,1 400,62 L400,168 Z" fill="#2b453d" stroke="#b89554" stroke-opacity="0.45" stroke-width="2"/>
+              <circle cx="308" cy="148" r="22" fill="#1e332b"/><circle cx="348" cy="140" r="26" fill="#192c25"/><circle cx="384" cy="150" r="22" fill="#1e332b"/>
+              <line x1="338" y1="22" x2="338" y2="168" stroke="#b89554" stroke-opacity="0.32" stroke-width="1.5"/>
+              <line x1="276" y1="104" x2="400" y2="104" stroke="#b89554" stroke-opacity="0.32" stroke-width="1.5"/>
+            </g>
+            <!-- Soft golden morning sunlight beams -->
+            <polygon points="102,48 210,48 455,180 235,180" fill="url(#gDutySun)"/>
+            <polygon points="288,48 396,48 630,180 415,180" fill="url(#gDutySun)"/>
+            <!-- Neat wooden desk in foreground -->
+            <rect x="0" y="166" width="800" height="54" fill="url(#gDutyDesk)"/>
+            <line x1="0" y1="166" x2="800" y2="166" stroke="#b89554" stroke-opacity="0.38" stroke-width="1.5"/>
+            <!-- Open duty logbook -->
+            <path d="M465,176 Q518,167 570,175 Q622,167 675,176 L666,196 Q618,187 570,194 Q522,187 474,196 Z" fill="#f3ebd8" stroke="#b89554" stroke-width="1.1"/>
+            <line x1="570" y1="175" x2="570" y2="194" stroke="#8a7248" stroke-width="1"/>
+            <!-- Steaming teacup -->
+            <ellipse cx="420" cy="185" rx="22" ry="5" fill="#e6decc"/>
+            <path d="M405,162 L435,162 L431,182 Q420,186 409,182 Z" fill="#f7f2e6"/>
+            <path class="steam" d="M417,154 Q413,144 419,136" fill="none" stroke="#f7f2e6" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Ezra's monocle -->
+            <circle cx="705" cy="182" r="10" fill="#f7e8c0" fill-opacity="0.16" stroke="#d6b67c" stroke-width="1.8"/>
+            <path d="M715,184 Q734,192 750,183" fill="none" stroke="#d6b67c" stroke-width="1" stroke-dasharray="2 2"/>
+          </svg>
+        `,
+        northern_ireland: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs><linearGradient id="gIr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#19232c"/><stop offset="70%" stop-color="#283642"/><stop offset="100%" stop-color="#12181d"/></linearGradient></defs>
+            <rect width="800" height="220" fill="url(#gIr)"/>
+            <path d="M0,220 L0,104 L85,104 L85,78 L108,78 L108,104 L210,104 L210,128 L275,128 L275,92 L302,92 L302,68 L324,68 L324,92 L435,92 L435,130 L535,130 L535,98 L564,98 L564,74 L584,74 L584,98 L705,98 L705,118 L800,118 L800,220 Z" fill="#101519"/>
+            <rect x="125" y="132" width="20" height="24" rx="2" fill="#d99a42" opacity="0.45"/>
+            <rect x="342" y="124" width="22" height="26" rx="2" fill="#d99a42" opacity="0.38"/>
+            <rect x="605" y="128" width="22" height="26" rx="2" fill="#d99a42" opacity="0.42"/>
+            <line x1="485" y1="104" x2="485" y2="205" stroke="#0c1013" stroke-width="3.5"/>
+            <circle class="lamp" cx="485" cy="104" r="18" fill="#f0c36d" opacity="0.22"/>
+            <circle cx="485" cy="104" r="4" fill="#ffe4a3" opacity="0.9"/>
+            ${Array.from({length: 18}, (_, i) => `<line class="rain" style="animation-delay:${((i*0.19)%1.15).toFixed(2)}s" x1="${(i*43+14)%800}" y1="0" x2="${((i*43+14)%800)-5}" y2="16" stroke="#9db5cb" stroke-width="1.2" opacity="0.52"/>`).join('')}
+          </svg>
+        `,
+        battlefield: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs><linearGradient id="gWar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b1212"/><stop offset="60%" stop-color="#441c19"/><stop offset="100%" stop-color="#110e0e"/></linearGradient></defs>
+            <rect width="800" height="220" fill="url(#gWar)"/>
+            <ellipse cx="410" cy="185" rx="250" ry="58" fill="#c74822" opacity="0.28"/>
+            <path d="M0,220 L0,164 L140,154 L235,172 L365,152 L495,168 L625,150 L735,164 L800,158 L800,220 Z" fill="#0f0c0c"/>
+            ${Array.from({length: 14}, (_, i) => `<circle class="ember" style="animation-delay:${((i*0.28)%3.1).toFixed(2)}s" cx="${(i*55+20)%780}" cy="0" r="${i%3===0?2.4:1.5}" fill="#ff9c42"/>`).join('')}
+          </svg>
+        `,
+        winter_drift: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs><linearGradient id="gWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d242a"/><stop offset="65%" stop-color="#2f3840"/><stop offset="100%" stop-color="#151a1e"/></linearGradient></defs>
+            <rect width="800" height="220" fill="url(#gWin)"/>
+            <rect x="0" y="45" width="210" height="175" fill="#14181c"/><rect x="590" y="38" width="210" height="182" fill="#14181c"/>
+            <line x1="400" y1="88" x2="400" y2="198" stroke="#101316" stroke-width="4"/>
+            <circle class="lamp" cx="400" cy="88" r="24" fill="#f0d399" opacity="0.18"/><circle cx="400" cy="88" r="4.5" fill="#fff0c8" opacity="0.82"/>
+            <path d="M120,75 Q260,62 420,78" stroke="#b6c6d4" stroke-opacity="0.2" stroke-width="1.5" fill="none"/>
+            ${Array.from({length: 10}, (_, i) => `<ellipse class="leaf" style="animation-delay:${((i*0.45)%4.5).toFixed(2)}s" cx="${(i*75+40)%780}" cy="0" rx="4" ry="2" fill="#8b6f47" opacity="0.65"/>`).join('')}
+          </svg>
+        `,
+        manor_gate: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs><linearGradient id="gGate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152124"/><stop offset="65%" stop-color="#253636"/><stop offset="100%" stop-color="#101716"/></linearGradient></defs>
+            <rect width="800" height="220" fill="url(#gGate)"/>
+            <!-- Misty estate trees -->
+            <circle cx="120" cy="145" r="55" fill="#121e1b" opacity="0.7"/><circle cx="680" cy="140" r="60" fill="#121e1b" opacity="0.7"/>
+            <!-- Stone pillars & lanterns -->
+            <rect x="235" y="74" width="34" height="146" fill="#19211e" stroke="#b89554" stroke-opacity="0.25"/>
+            <rect x="531" y="74" width="34" height="146" fill="#19211e" stroke="#b89554" stroke-opacity="0.25"/>
+            <circle class="lamp" cx="252" cy="64" r="18" fill="#f2c975" opacity="0.22"/><circle cx="252" cy="64" r="4.5" fill="#ffe6ab"/>
+            <circle class="lamp" cx="548" cy="64" r="18" fill="#f2c975" opacity="0.22"/><circle cx="548" cy="64" r="4.5" fill="#ffe6ab"/>
+            <!-- Ornate wrought-iron gate -->
+            <path d="M269,104 Q400,56 531,104" fill="none" stroke="#0d1211" stroke-width="4"/>
+            ${Array.from({length: 11}, (_, i) => `<line x1="${285 + i*23}" y1="86" x2="${285 + i*23}" y2="220" stroke="#0d1211" stroke-width="2.5"/>`).join('')}
+            <line x1="269" y1="154" x2="531" y2="154" stroke="#0d1211" stroke-width="3"/>
+          </svg>
+        `,
+        shark_tank_dusk: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="gSeaDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b2436"/><stop offset="55%" stop-color="#123d56"/><stop offset="100%" stop-color="#071620"/></linearGradient>
+              <linearGradient id="gRayDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7bd0f0" stop-opacity="0.28"/><stop offset="100%" stop-color="#7bd0f0" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="800" height="220" fill="url(#gSeaDusk)"/>
+            <polygon points="145,0 235,0 180,220 70,220" fill="url(#gRayDusk)"/>
+            <polygon points="430,0 535,0 475,220 365,220" fill="url(#gRayDusk)"/>
+            ${Array.from({length: 8}, (_, i) => `<circle class="bubble" style="animation-delay:${(i*0.65).toFixed(2)}s" cx="${110 + i*88}" cy="175" r="${i%2===0?2.6:1.8}" fill="#a6e2f7" opacity="0.45"/>`).join('')}
+            <g class="shark">
+              <path d="M0,98 Q35,84 75,92 L92,74 L102,92 Q128,96 145,102 Q125,110 95,109 L78,120 L72,108 Q35,109 12,104 L0,116 L6,102 Z" fill="#071520" opacity="0.76"/>
+            </g>
+            <!-- Foreground bench & C小姐 solitary silhouette -->
+            <rect x="0" y="184" width="800" height="36" fill="#0a1014"/>
+            <circle cx="400" cy="152" r="8" fill="#0a1014"/>
+            <path d="M387,184 Q400,162 413,184 Z" fill="#0a1014"/>
+          </svg>
+        `,
+        shark_tank_morning: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="gSeaMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#144b6b"/><stop offset="55%" stop-color="#1e688c"/><stop offset="100%" stop-color="#0d2f42"/></linearGradient>
+              <linearGradient id="gRayMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bceeff" stop-opacity="0.35"/><stop offset="100%" stop-color="#bceeff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="800" height="220" fill="url(#gSeaMorn)"/>
+            <polygon points="110,0 215,0 155,220 45,220" fill="url(#gRayMorn)"/>
+            <polygon points="390,0 505,0 440,220 325,220" fill="url(#gRayMorn)"/>
+            <polygon points="620,0 710,0 660,220 570,220" fill="url(#gRayMorn)"/>
+            ${Array.from({length: 10}, (_, i) => `<circle class="bubble" style="animation-delay:${(i*0.52).toFixed(2)}s" cx="${85 + i*72}" cy="185" r="${i%3===0?3:1.8}" fill="#d6f4ff" opacity="0.5"/>`).join('')}
+            <g class="shark">
+              <path d="M0,88 Q35,74 75,82 L92,64 L102,82 Q128,86 145,92 Q125,100 95,99 L78,110 L72,98 Q35,99 12,94 L0,106 L6,92 Z" fill="#0a2433" opacity="0.65"/>
+            </g>
+            <g class="shark" style="animation-delay:-7s; animation-duration:18s">
+              <path d="M0,142 Q22,134 48,139 L58,128 L65,139 Q82,141 92,145 Q78,150 60,150 L50,156 L46,149 Q22,149 8,146 L0,153 L4,145 Z" fill="#0a2433" opacity="0.5"/>
+            </g>
+            <rect x="0" y="196" width="800" height="24" fill="#0a171f" opacity="0.85"/>
+          </svg>
+        `,
+        komodo_enclosure: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs><linearGradient id="gKom" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#241d14"/><stop offset="65%" stop-color="#3a2d1d"/><stop offset="100%" stop-color="#19140d"/></linearGradient></defs>
+            <rect width="800" height="220" fill="url(#gKom)"/>
+            <ellipse cx="400" cy="48" rx="190" ry="48" fill="#e89a43" opacity="0.18"/>
+            <path d="M0,220 L0,155 Q180,130 340,154 T680,144 L800,158 L800,220 Z" fill="#1a150e"/>
+            <!-- Subtle low reptile silhouette -->
+            <path d="M470,178 Q520,164 585,172 Q625,180 665,188 Q600,190 530,186 Q495,184 470,178 Z" fill="#0d0b08" opacity="0.85"/>
+            <!-- Protective railing -->
+            <line x1="0" y1="192" x2="800" y2="192" stroke="#b89554" stroke-opacity="0.35" stroke-width="2"/>
+          </svg>
+        `,
+        croc_swamp: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs><linearGradient id="gSwamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#122620"/><stop offset="55%" stop-color="#1b3a30"/><stop offset="100%" stop-color="#0c1b16"/></linearGradient></defs>
+            <rect width="800" height="220" fill="url(#gSwamp)"/>
+            <!-- Greenhouse glass arches -->
+            <path d="M60,170 A140,120 0 0,1 340,170" fill="none" stroke="#b89554" stroke-opacity="0.22" stroke-width="2"/>
+            <path d="M460,170 A140,120 0 0,1 740,170" fill="none" stroke="#b89554" stroke-opacity="0.22" stroke-width="2"/>
+            <!-- Broad ferns -->
+            <ellipse cx="90" cy="148" rx="68" ry="20" fill="#102920"/>
+            <ellipse cx="710" cy="145" rx="74" ry="22" fill="#102920"/>
+            <!-- Calm dark emerald water & subtle flat crocodile back ridge -->
+            <rect x="0" y="158" width="800" height="62" fill="#0d211b"/>
+            <ellipse cx="420" cy="176" rx="85" ry="6" fill="#2c594b" opacity="0.25"/>
+            <path d="M355,174 Q395,166 445,169 Q470,171 495,175 Z" fill="#081410" opacity="0.9"/>
+          </svg>
+        `,
+        manor_night: `
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1114"/><stop offset="65%" stop-color="#132126"/><stop offset="100%" stop-color="#080e10"/></linearGradient>
+              <radialGradient id="gMoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f5ecd4" stop-opacity="0.35"/><stop offset="100%" stop-color="#f5ecd4" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="800" height="220" fill="url(#gNight)"/>
+            <circle cx="650" cy="56" r="48" fill="url(#gMoon)"/>
+            <circle cx="650" cy="56" r="16" fill="#efe6cf" opacity="0.88"/>
+            <path d="M0,220 L0,150 L190,150 L260,114 L340,150 L510,150 L580,126 L660,150 L800,150 L800,220 Z" fill="#090f11"/>
+            <rect class="lamp" x="245" y="164" width="16" height="20" fill="#f3c86b" opacity="0.6"/>
+            <rect class="lamp" x="275" y="164" width="16" height="20" fill="#f3c86b" opacity="0.45"/>
+            <rect class="lamp" x="572" y="164" width="14" height="18" fill="#f3c86b" opacity="0.55"/>
+            <circle class="firefly" cx="145" cy="140" r="2.2" fill="#e8e08b"/>
+            <circle class="firefly" style="animation-delay:1.3s" cx="445" cy="136" r="2" fill="#e8e08b"/>
+            <circle class="firefly" style="animation-delay:2.4s" cx="720" cy="144" r="2.2" fill="#e8e08b"/>
+          </svg>
+        `
+      };
+      return map[key] || map.duty_room;
+    }
+
+    /* =========================================================================
+       4. PHASE 1: AUTO TIMELINE SCRIPT (0 -> 65 YEARS OLD, 6 KEY BRANCHES)
+       ========================================================================= */
+    const YOUTH_POOL_14 = [
+      '雨天在街口買麵包，有人嫌他擋路推了一把，他當場跟對方頂了回去，臉上掛了彩也不肯先低頭。',
+      '家裡屋頂漏雨，他硬是自己爬上去補瓦，淋得渾身濕透也不讓人替手，脾氣又硬又拗。'
+    ];
+    const YOUTH_POOL_17 = [
+      '冬天替家裡搬煤，肩膀磨紅了還是一聲不吭，鄰居私下總說這小子是塊沒鍛熟的生鐵，碰著就火星四濺。',
+      '在碼頭幫工搬貨，管事少算了工錢，他堵在門口硬要回了分文不差，從不懂什麼叫退讓。'
+    ];
+    const DRIFT_POOL_44 = [
+      '在倉庫替人看夜班，靠著肩膀與前臂巡查門鎖。雖然工錢微薄，但至少沒人盯著他的袖口指指點點。',
+      '替小酒館清點庫存，學會了用前臂穩穩壓住帳冊。日子平淡，卻比年輕時少了許多無名火。'
+    ];
+    const DRIFT_POOL_50 = [
+      '一場冬雨裡，他把值班室僅剩的熱水讓給了路過避雨的老人。淋過太久的雨，看見誰站在外頭總忍不住多照看兩分。',
+      '舊傷在陰雨天隱隱作痛，他不再像從前那樣煩躁，只是靜靜靠在窗邊等雨停。'
+    ];
+
+    function buildTimelineSteps() {
+      const y14 = YOUTH_POOL_14[Math.floor(Math.random() * YOUTH_POOL_14.length)];
+      const y17 = YOUTH_POOL_17[Math.floor(Math.random() * YOUTH_POOL_17.length)];
+      const d44 = DRIFT_POOL_44[Math.floor(Math.random() * DRIFT_POOL_44.length)];
+      const d50 = DRIFT_POOL_50[Math.floor(Math.random() * DRIFT_POOL_50.length)];
+
+      return [
+        { age: '0 歲', phase: 'youth', scene: 'northern_ireland', sceneTitle: '北愛爾蘭雨巷', text: 'Ezra 出生在北愛爾蘭一處多雨、起風的街區。父母都是踏實的當地人，外頭一年到頭總帶著潮冷的風。' },
+        { age: '8 歲', phase: 'youth', scene: 'northern_ireland', sceneTitle: '北愛爾蘭雨巷', text: '從小性子就跟家鄉的天氣一樣又硬又躁，凡事覺得沒道理，誰勸都聽不進去。' },
+        { age: '14 歲', phase: 'youth', scene: 'northern_ireland', sceneTitle: '北愛爾蘭雨巷', text: y14, delta: { temper: 3, stamina: 2 } },
+        { age: '17 歲', phase: 'youth', scene: 'northern_ireland', sceneTitle: '北愛爾蘭雨巷', text: y17, delta: { stubborn: 3, stamina: 3 } },
+        {
+          age: '20 歲', phase: 'youth', scene: 'northern_ireland', sceneTitle: '北愛爾蘭雨巷', isTurning: true,
+          text: '沒和家裡商量，他隨手裝了幾件換洗衣物就去參了軍。父母在門口攔他，他只覺得這股力氣不該耗在陰雨連綿的小巷裡，硬是頭也不回地上了車。',
+          choices: [
+            { text: '臨走前把門重重帶上，一句軟話都沒留', effects: { temper: 8, stubborn: 8 }, result: '車門關上的聲音很重。那時的他以為，往前走就該把身後的一切都甩開。' },
+            { text: '上車前還是回頭看了一眼父母，但最終沒下車', effects: { stubborn: 4, warmth: 6 }, unlock: 'ticket', result: '他終究沒下車站住，卻悄悄把印著小鎮站名的回程車票塞進了胸口口袋。' }
+          ]
+        },
+        { age: '23 歲', phase: 'youth', scene: 'battlefield', sceneTitle: '戰火硝煙', text: '軍營教會他服從紀律，卻沒磨掉骨子裡的倔脾氣。長途拉練與前線執勤，他從不落後。', delta: { stamina: 4 } },
+        { age: '25 歲', phase: 'youth', scene: 'battlefield', sceneTitle: '戰火硝煙', text: '出任務時他總愛往前站，總覺得自己身板結實，什麼狀況都扛得住。', delta: { stubborn: 2, stamina: 3 } },
+        {
+          age: '27 歲', phase: 'youth', scene: 'battlefield', sceneTitle: '戰火硝煙', isTurning: true,
+          text: '交火中掩體旁砲火炸開，他來不及撤離。醒來時身上留下多處灼傷與彈片疤痕，身體兩側突然空出來的重量讓他無所適從——他在戰火裡失去了雙手。領到退伍令那天沒有儀式，他站在醫院石階上，低頭看著垂在身側的空袖管。',
+          choices: [
+            { text: '咬牙撐著站起來，連止痛藥都不肯多要', effects: { stamina: 8, stubborn: 6 }, result: '他硬挺著脊背走下石階，靠著骨子裡那股頑固熬過了最痛的頭幾夜。' },
+            { text: '在石階上靜靜坐到天黑，試著直面往後的人生', effects: { temper: -12, composure: 8, warmth: 6 }, unlock: 'discharge', result: '天色暗下來時，他頭一次明白，靠蠻勁和脾氣撐不過去的事，真的存在。' }
+          ]
+        },
+        { age: '29 歲', phase: 'present', transitionStats: true, scene: 'winter_drift', sceneTitle: '北風冬巷', text: '退伍後的頭幾年最難熬。穿衣、吃飯、開門、讓水杯不翻倒，每一樣都得用前臂與手肘重新學。他試過把打翻的餐盤踢到牆角，發完火，地上的狼藉終究還是得靠自己一點點撥開。' },
+        { age: '33 歲', phase: 'present', scene: 'winter_drift', sceneTitle: '北風冬巷', text: '找工作處處碰壁。雇主看著他空蕩的袖口和一身舊傷，客氣些的說暫時不缺人，直白些的連面試機會都不給。', delta: { composure: 3 } },
+        {
+          age: '38 歲', phase: 'present', scene: 'winter_drift', sceneTitle: '北風冬巷', isTurning: true,
+          text: '在冷眼與生計裡熬了十來年，北風沒把他吹垮，倒把當年那層又硬又刺的殼慢慢磨薄了。這天傍晚又吃了一回閉門羹，外頭下起冷雨。',
+          choices: [
+            { text: '在屋簷下停步，用臂彎把袋裡剩下的半塊麵包撥給同樣淋雨的流浪老人', effects: { warmth: 10, composure: 4 }, result: '老人道了聲謝。自己淋過太久的雨，看見誰站在外頭，總忍不住多留一分體貼。' },
+            { text: '默默記下這一道冷眼，學會開口前先停一拍、把脾氣收進心底', effects: { composure: 10, order: 4 }, unlock: 'jobnote', result: '他用前臂把磨損的求職便條壓平塞回衣袋，腳步比從前沉穩了許多。' }
+          ]
+        },
+        { age: '44 歲', phase: 'present', scene: 'winter_drift', sceneTitle: '北風冬巷', text: d44, delta: { composure: 3, warmth: 2 } },
+        { age: '50 歲', phase: 'present', scene: 'winter_drift', sceneTitle: '北風冬巷', text: d50, delta: { warmth: 4 } },
+        { age: '55 歲・秋', phase: 'present', scene: 'manor_gate', sceneTitle: '莊園鐵門', text: '臂彎裡夾著沒抱太多希望的應徵紙條，他走到一座莊園的鐵門外，按響了門鈴。' },
+        {
+          age: '55 歲・黃昏', phase: 'present', scene: 'shark_tank_dusk', sceneTitle: '深水鯊魚缸・黃昏', isTurning: true,
+          text: '那天黃昏，他第一次看見 C小姐獨自坐在巨型大白鯊生態缸前。她沒有去盯他空蕩蕩的袖口，只是淡淡地問了他一句：「如你所見，我目前缺一個能照看這座莊園的人，你可以留下，也可以選擇離開，我不強求。」',
+          choices: [
+            { text: '微微欠身，沉聲回答：「我留下。」', effects: { devotion: 14, warmth: 4 }, unlock: 'sleeve_glasses', result: '後來 C小姐讓人替他配了單邊眼鏡、改裝了前臂通行護套與手肘可操作的加重投餵撥桿。' },
+            { text: '靜默片刻，低聲問起園林的規矩與員工狀況', effects: { order: 12, devotion: 8 }, unlock: 'sleeve_glasses', result: 'C小姐只淡淡說了一句「你慢慢看便知道」。後來她讓人替他配了單邊眼鏡與改裝前臂通行護套。' }
+          ]
+        },
+        { age: '56 歲', phase: 'present', scene: 'duty_room', sceneTitle: '清晨值班室', text: '隨着他在莊園的日子一天天地過去，他發現這裡收留了不少外界不要的人：耳背的老喬治、缺了一條腿的退休機修工老湯姆、有氣喘的年輕清潔工小安、膝蓋積水的瑪莎廚娘。而園區深處養著的不是寵物，而是十條鱷魚、五條鯊魚、一條七公尺長的森蚺，和一隻科莫多巨蜥。', delta: { warmth: 4 } },
+        { age: '58 歲', phase: 'present', scene: 'shark_tank_morning', sceneTitle: '鯊魚生態館・早班', text: '在莊園待久了，大家偶爾會私下笑稱 Ezra 就像大家的媽媽一樣。他也開始和園林中的猛獸熟悉起來——虎鯊 Neptune 只認他用手肘壓下投餵滑道時那三下沉穩的敲擊聲。', delta: { order: 4, warmth: 3 } },
+        {
+          age: '60 歲', phase: 'present', scene: 'komodo_enclosure', sceneTitle: '巨蜥恆溫圍場', isTurning: true,
+          text: '剛畢業沒多久的實習生 Gia 臨危受命成了 C小姐的小秘書。那孩子粉短髮、戴眼鏡、老實好欺負，第一次來園林匯報工作，就被科莫多巨蜥 Ozymandias 頂了屁股、咬破了褲腳，偏偏運氣好得離譜，竟然毫髮無傷。',
+          choices: [
+            { text: '無奈之下，默默在巨蜥區備品櫃替他常備幾條修長版型西裝褲', effects: { warmth: 10, composure: 4 }, unlock: 'trousers', result: '往後五年，那幾條備用西裝褲派上了不止一次用場。' },
+            { text: '嚴肅地帶他再背一遍園林守則與入口紅色警報器的位置', effects: { order: 10, composure: 4 }, result: 'Gia 呆呆點頭記了滿頁筆記，雖然下回來還是差點被咬到褲腳。' }
+          ]
+        },
+        { age: '62 歲', phase: 'present', scene: 'duty_room', sceneTitle: '清晨值班室', text: '老湯姆忘了吃降壓藥他會提醒，小安氣喘發作時他早把吸入器備在各區值班室，瑪莎廚娘的護膝磨薄了他會交代採買換新的。', delta: { warmth: 4 } },
+        {
+          age: '64 歲', phase: 'present', scene: 'duty_room', sceneTitle: '清晨值班室', isTurning: true,
+          text: '在莊園漸漸滿十年，他記熟了十七位猛獸的脾氣，也熟記 C小姐黃昏時分喜歡獨自待在鯊魚缸前、需要十公尺安靜的習慣。',
+          choices: [
+            { text: '重新整理一份新進員工安全叮囑，掛在園林入口處', effects: { order: 10, composure: 6 }, result: '「在這裡，牠們才是主人，而我們只是不請自來的擅闖者。」他請人把這句話印在了最顯眼處。' },
+            { text: '替各區值班室添置新茶葉，並核對小安備用的氣喘吸入器效期', effects: { warmth: 8, devotion: 8 }, result: '換季起風時，值班室裡總有熱茶與備品，大家心裡也踏實許多。' }
+          ]
+        },
+        {
+          age: '65 歲・今日清晨 06:30', phase: 'present', scene: 'duty_room', sceneTitle: '清晨值班室', isEndOfTimeline: true,
+          text: '清晨六點半，莊園裡還沒完全醒透。Ezra 站在值班室的穿衣鏡前，檢查了一遍儀容：管家制服熨得筆挺，兩側空袖口乾淨俐落地收在腕部上方；灰白色長髮整齊束在腦後，單邊眼鏡映出一點冷色。窗外吹進微涼的風，把桌上的執勤簿掀得沙沙作響，他用前臂輕輕壓住書角。'
+        }
+      ];
+    }
+
+    /* =========================================================================
+       5. PHASE 2: MANUAL THURSDAY DUTY SHIFTS (5 SHIFTS + 4 LIVING ENDINGS)
+       ========================================================================= */
+    const DUTY_NODES = {
+      duty_1: {
+        era: '65 歲・週四 09:00', scene: 'shark_tank_morning', sceneTitle: '鯊魚生態館・早班',
+        heading: '班次一｜09:00 鯊魚館早班',
+        paragraphs: [
+          '週四上午九點，海水生態館泛著微涼藍光。Ezra 抬起左前臂用護套感應刷開門禁，走到虎鯊 Neptune 的隔離缸前，用右前臂輕叩護欄三下，再以手肘壓下加重投餵撥桿。Neptune 認得這節奏，平穩浮上水面吞下新鮮海魚與強化營養劑。',
+          '隔壁巨型生態缸裡，大白鯊 Jaws 已完成單獨投餵；兩條黑鰭礁鯊情侶正繞著礁石活潑轉圈。只有公牛鯊 Triton 脾氣發作，因為臨時來代班的飼育員不合牠「非要美女餵」的脾氣，正煩躁地衝撞玻璃缸壁。',
+          '同時，一名新進員工好奇地越過了地上的兩公尺警戒線，湊近張望。'
+        ],
+        choices: [
+          { text: '先溫聲把新進員工勸退回兩公尺線外，再請館內熟悉的女飼育員前來安撫公牛鯊 Triton', effects: { warmth: 8, order: 8 }, next: 'duty_2' },
+          { text: '先確認防撞護欄與水壓表一切正常，再嚴肅重申兩公尺守則並調度女飼育員接手投餵', effects: { order: 12, composure: 6 }, next: 'duty_2' }
+        ]
+      },
+      duty_2: {
+        era: '65 歲・週四 11:00', scene: 'komodo_enclosure', sceneTitle: '巨蜥恆溫圍場',
+        heading: '班次二｜11:00 巨蜥圍場與秘書危機',
+        paragraphs: [
+          '週四上午十一點，是科莫多巨蜥 Ozymandias 的投餵時間。帶骨生肉與內臟才剛送進恆溫圍場，C小姐的小秘書 Gia 就抱著一疊文件匆匆跑來匯報工作。',
+          '偏偏內室閘門還差一寸沒完全扣緊，Ozymandias 慢吞吞從陰影裡挪出來，吐著信子盯上了 Gia 的西裝褲，眼看就要頂上去。',
+          'Gia 推了推眼鏡還沒察覺危險，只呆呆問了一句：「Ezra 先生，C小姐現在在園區裡嗎？」'
+        ],
+        choices: [
+          { text: '立刻用前臂刷卡啟動內室閘門，側身擋在中間護著 Gia 退開，並順道確認抗毒血清與緊急止血包位置', effects: { order: 10, composure: 8, warmth: 6 }, unlock: 'serum', next: 'duty_3' },
+          { text: '用手肘拍下內室鎖門鍵，一邊護著毫髮無傷的 Gia 撤出，一邊已經用臂彎從備品櫃夾出備用西裝褲', effects: { warmth: 12, composure: 6, order: 6 }, unlock: 'serum', next: 'duty_3' }
+        ]
+      },
+      duty_3: {
+        era: '65 歲・週四 14:00', scene: 'croc_swamp', sceneTitle: '鱷魚水域與溫室',
+        heading: '班次三｜14:00 鱷魚水域與森蚺溫室巡檢',
+        paragraphs: [
+          '下午兩點，巡視鱷魚池。體型最大的雄灣鱷 Caesar 正與雌灣鱷 Cleopatra 靜伏在岸邊；年輕兇猛的雄鱷 Brutus 蠢蠢欲動地低吼挑釁，狡猾的小雄鱷 Cassius 趁亂悄悄游向 Cleopatra 附近；獨立水域裡那群挑剔長相的尼羅鱷則懶洋洋浮在水面。',
+          '路過熱帶雨林生態溫室時，七公尺長的雌性森蚺 Basilisk 剛於昨日進食，正處於四十八小時嚴禁入內期。耳背的老喬治提著水壺差點推門進去，被 Ezra 用肩側及時攔住。',
+          { type: 'quote', text: '「收起你的好奇心，這能讓你活得久一點。」' }
+        ],
+        choices: [
+          { text: '放慢語速向老喬治解釋森蚺四十八小時禁入規定，並順道關心老湯姆今天有沒有吃降壓藥', effects: { warmth: 12, composure: 6 }, next: 'duty_4' },
+          { text: '確認溫室門鎖牢靠後，啟動鱷魚池分流隔板壓制 Brutus 的騷動，並交代瑪莎廚娘記得戴好新護膝', effects: { order: 10, warmth: 8 }, next: 'duty_4' }
+        ]
+      },
+      duty_4: {
+        era: '65 歲・週四 17:30', scene: 'shark_tank_dusk', sceneTitle: '深水鯊魚缸・黃昏',
+        heading: '班次四｜17:30 黃昏深水缸與十公尺的距離',
+        paragraphs: [
+          '傍晚五點半，鯊魚館晚班投餵剛剛結束。晚霞透過高窗落進深水裡，大白鯊 Jaws 緩慢游過巨型玻璃。',
+          'C小姐像往常的黃昏一樣，獨自走進館內，在生態缸前靜靜坐了下來。園林裡所有人都熟記這條權限守則：當 C小姐親自前往園林時，除非她主動要求協助，否則所有員工皆須退至十公尺外。',
+          'Ezra 站在十公尺外的廊柱陰影下安靜候著，聽見身後清潔工小安呼吸略微急促，便低聲示意她先回值班室使用備好的氣喘吸入器。許久後 C小姐起身離開，經過廊柱時淡淡看了他一眼，交代了明早的兩件瑣事。'
+        ],
+        choices: [
+          { text: '微微頷首應下，靜靜目送 C小姐離開，隨後安排廚房備好她回屋後的溫熱茶水', effects: { devotion: 14, warmth: 6 }, unlock: 'teacup', next: 'duty_5' },
+          { text: '將她交代的事項記在心裡，待她走遠後逐一確認深水館門禁與夜班照明切換', effects: { devotion: 12, order: 8 }, unlock: 'teacup', next: 'duty_5' }
+        ]
+      },
+      duty_5: {
+        era: '65 歲・週四 21:00', scene: 'manor_night', sceneTitle: '月下莊園夜巡',
+        heading: '班次五｜21:00 月下莊園夜巡',
+        paragraphs: [
+          '晚上九點，莊園亮起低矮的夜燈。Ezra 把巡夜提燈掛在左前臂皮環上，逐一檢查園林入口的紅色緊急警報器、安全屋門鎖、急救止血包，以及老喬治的值班室。',
+          '微涼的北風吹過樹梢，主樓窗戶透出溫柔的燈火。他用肩側推上走廊防風窗，回到值班室用前臂壓住執勤簿。六十五歲了，沒有雙手，一身舊疤，但他依然健在，明天清晨六點半，依舊會準時醒來。'
+        ],
+        choices: [
+          { text: '熄掉值班室主燈，結束今日的執勤', effects: { composure: 6, devotion: 6 }, next: 'ending_router' }
+        ]
+      },
+      ending_roof: {
+        era: '65 歲・健在續篇', scene: 'duty_room', sceneTitle: '清晨值班室',
+        heading: '結局一｜《溫柔的屋簷》', endingBadge: '🏡 溫柔的屋簷', isEnding: true,
+        paragraphs: [
+          '隔天清晨，員工休息室裡比平常熱鬧。老喬治、老湯姆、小安與瑪莎廚娘湊在一塊兒，替 Ezra 溫了一碗剛熬好的熱湯，桌上還放著一副方便前臂扣合的新袖扣。',
+          '連剛來送文件的 Gia 也被瑪莎廚娘塞了一塊熱吐司。外界嫌棄他們老弱病殘，但在這座莊園裡，每個人都有自己的位置，也有他這個六十五歲的管家替大家留著一處能避風的屋簷。',
+          { type: 'monologue', text: '「湯很燙，謝謝各位。吃飽了再去幹活，今天風大，動作慢些。」' }
+        ]
+      },
+      ending_order: {
+        era: '65 歲・健在續篇', scene: 'komodo_enclosure', sceneTitle: '巨蜥恆溫圍場',
+        heading: '結局二｜《無聲的鐵律》', endingBadge: '🗝️ 無聲的鐵律', isEnding: true,
+        paragraphs: [
+          '又是一週過去，十七位猛獸與整座莊園在他精準的節奏下安然運轉。紅色警報器未曾響起，抗毒血清與緊急止血包安靜躺在冷藏櫃裡。',
+          '連脾氣最衝的雄鱷 Brutus 與難纏的科莫多巨蜥 Ozymandias，只要聽見他沉穩的腳步聲都會安分幾分——當然，Gia 下回來匯報時，依然得小心自己的褲腳。',
+          { type: 'monologue', text: '「規矩立住了，園林就安穩。明天九點，準時去看 Neptune。」' }
+        ]
+      },
+      ending_loyalty: {
+        era: '65 歲・健在續篇', scene: 'shark_tank_dusk', sceneTitle: '深水鯊魚缸・黃昏',
+        heading: '結局三｜《十公尺外的忠誠》', endingBadge: '🌊 十公尺外的忠誠', isEnding: true,
+        paragraphs: [
+          '又是一個黃昏。大白鯊 Jaws 緩慢游過巨型海水生態缸，C小姐像往常一樣獨自坐在缸前。',
+          '十公尺外的廊柱陰影裡，Ezra 挺直脊背靜靜站著。離開前，C小姐難得回頭朝他輕輕點了點頭。十年前她給了他容身之處，往後的日子，他也會一直守在這裡。',
+          { type: 'monologue', text: '「水壓正常，門禁已鎖。C小姐，您可以安心再多待一會兒。」' }
+        ]
+      },
+      ending_poem: {
+        era: '65 歲・健在續篇', scene: 'manor_night', sceneTitle: '月下莊園夜巡',
+        heading: '結局四｜《北風過後的詩句》', endingBadge: '🍃 北風過後的詩句', isEnding: true,
+        paragraphs: [
+          '從北愛爾蘭那個一點就著的烈性青年，到如今六十五歲的莊園管家，所有舊傷與北風都成了溫和的底色。',
+          '沒有雙手，身上留著半生疤痕，但他依然健在。留在身旁的是深水、老友、需要照看的同事們，以及平靜而長久的日常。六十五歲的今天，只是安穩歲月裡的又一頁。',
+          { type: 'monologue', text: '「新的一天開始了。去看看園林裡的各位醒了沒有。」' }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       6. PHASE 3: FREE DUTY MODE (MON-SAT SCHEDULE + 5 ZONES + 12 UNIQUE EVENTS)
+       ========================================================================= */
+    const DAY_SCHEDULES = {
+      '週一': '今日重點：🦈 鯊魚 09:00 / 17:00　｜　🦎 科莫多巨蜥 Ozymandias 11:00',
+      '週二': '今日重點：🦈 鯊魚 09:00 / 17:00　｜　🐊 尼羅鱷群體 10:00',
+      '週三': '今日重點：🦈 鯊魚 09:00 / 17:00　｜　🐍 森蚺 Basilisk 14:00（雙週）',
+      '週四': '今日重點：🦈 鯊魚 09:00 / 17:00　｜　🦎 科莫多巨蜥 Ozymandias 11:00',
+      '週五': '今日重點：🦈 鯊魚 09:00 / 17:00　｜　🔧 全園設施與備品點檢',
+      '週六': '今日重點：🦈 鯊魚 09:00 / 17:00　｜　🐊 尼羅鱷群體 10:00'
+    };
+
+    const FREE_ZONES = [
+      { id: 'shark', label: '🦈 鯊魚館' },
+      { id: 'komodo', label: '🦎 巨蜥圍場' },
+      { id: 'croc', label: '🐊 鱷魚水域' },
+      { id: 'snake', label: '🐍 森蚺溫室' },
+      { id: 'staff', label: '🏡 員工與後勤區' }
+    ];
+
+    const FREE_EVENTS = {
+      shark: [
+        { id: 'f_s1', title: '虎鯊 Neptune 的三下節奏', scene: 'shark_tank_morning', paragraphs: ['上午九點，Ezra 用右前臂輕叩護欄三下，再用手肘壓下加重投餵撥桿。虎鯊 Neptune 準時浮上水面進食，一旁兩條黑鰭礁鯊情侶繞著礁石活潑轉圈。'], choices: [{ text: '確認過濾泵水壓與兩公尺警戒線標示', effects: { order: 3, composure: 2 }, feedback: '水質清澈，一切平穩有序。' }] },
+        { id: 'f_s2', title: '公牛鯊 Triton 的壞脾氣', scene: 'shark_tank_morning', paragraphs: ['傍晚投餵時，公牛鯊 Triton 脾氣發作衝撞缸壁，死活不肯吃男飼育員送來的海魚與魷魚。'], choices: [{ text: '調度館內熟悉的女飼育員前來接手投餵', effects: { order: 3, composure: 3 }, feedback: '不到三分鐘，Triton 便安靜下來乖乖進食了。' }] },
+        { id: 'f_s3', title: '黃昏十公尺外的守望', scene: 'shark_tank_dusk', paragraphs: ['暮色降臨，C小姐獨自來到大白鯊 Jaws 的巨型生態缸前靜坐。Ezra 無聲示意館內同僚退至十公尺外。'], choices: [{ text: '在十公尺外的陰影裡安靜守候，直到她離開', effects: { devotion: 5, composure: 2 }, feedback: '深水泛著微藍的光，整座生態館安靜得只剩水流聲。' }] }
+      ],
+      komodo: [
+        { id: 'f_k1', title: 'Gia 秘書的褲子危機', scene: 'komodo_enclosure', paragraphs: ['Gia 抱著報表經過巨蜥圍場外，科莫多巨蜥 Ozymandias 慢吞吞探頭盯上他的褲腳。幸好 Gia 運氣極佳往旁一滑，毫髮無傷。'], choices: [{ text: '用手肘拍下內室鎖門鍵，並用臂彎從備品櫃夾出備用西裝褲', effects: { warmth: 4, order: 3 }, feedback: 'Gia 紅著臉連聲道謝，慶幸今天又保住了小命。' }] },
+        { id: 'f_k2', title: '抗毒血清與紅鈕點檢', scene: 'komodo_enclosure', paragraphs: ['科莫多巨蜥 Ozymandias 吃飽生肉後趴在恆溫石台上打盹。Ezra 巡視圍場外圍，確認紅色警報器、安全屋門鎖與抗毒血清效期。'], choices: [{ text: '在執勤簿上記下今日溫濕度與備品效期', effects: { order: 4, composure: 2 }, feedback: '備品齊全，安全無虞。' }] }
+      ],
+      croc: [
+        { id: 'f_c1', title: '挑剔長相的尼羅鱷群體', scene: 'croc_swamp', paragraphs: ['獨立水域裡那群尼羅鱷集體把頭扭向岸邊，對耳背的老喬治端來的整隻肉雞理都不理。'], choices: [{ text: '讓老喬治去陰涼處歇著，改請清秀的女僕接手投餵', effects: { warmth: 4, order: 3 }, feedback: '女僕一走近，尼羅鱷們立刻游過來進食了。' }] },
+        { id: 'f_c2', title: 'Brutus 的挑釁與 Cassius 的小心思', scene: 'croc_swamp', paragraphs: ['年輕兇猛的雄鱷 Brutus 正朝大灣鱷 Caesar 低吼挑釁，狡猾的小雄鱷 Cassius 趁亂悄悄游向雌灣鱷 Cleopatra。'], choices: [{ text: '用手肘啟動分流隔板，確保弱勢個體也能順利吃到豬腿肉', effects: { order: 4, composure: 3 }, feedback: '分區投餵順利完成，池面很快恢復平靜。' }] }
+      ],
+      snake: [
+        { id: 'f_a1', title: '森蚺 Basilisk 的四十八小時靜默', scene: 'croc_swamp', paragraphs: ['七公尺長的雌性森蚺 Basilisk 進食完大型齧齒類與鹿肉塊後盤踞水邊不動。進食後四十八小時內嚴禁任何人進入溫室。'], choices: [{ text: '站在兩公尺外確認封閉警示牌與溫濕度表', effects: { order: 4, composure: 2 }, feedback: '溫室封閉良好，Basilisk 安心消化中。' }] },
+        { id: 'f_a2', title: '雨林溫室外的管線檢修', scene: 'croc_swamp', paragraphs: ['非禁入日裡，老湯姆拄著單拐在溫室外檢查恆溫管線，額頭微微冒汗。'], choices: [{ text: '用前臂推開外廊通風百葉，並提醒他按時吃降壓藥', effects: { warmth: 5, composure: 2 }, feedback: '老湯姆笑著點頭，說這就回值班室吃藥。' }] }
+      ],
+      staff: [
+        { id: 'f_m1', title: '廚房裡的熱茶與新護膝', scene: 'duty_room', paragraphs: ['瑪莎廚娘戴著新採買的加厚護膝在廚房備餐，替 Ezra 倒了一杯放在厚陶杯裡的溫紅茶，方便他用雙前臂托起。'], choices: [{ text: '陪她聊兩句家常，叮囑她切完菜就坐著歇會兒', effects: { warmth: 5, composure: 2 }, feedback: '瑪莎笑著說全莊園就屬 Ezra 最像大家的媽媽。' }] },
+        { id: 'f_m2', title: '換季時的氣喘吸入器', scene: 'duty_room', paragraphs: ['早晚起風，清潔工小安在長廊擦窗時輕輕咳了兩聲。Ezra 用肩側推開值班室的門，示意她先歇一歇。'], choices: [{ text: '讓她進屋使用備好的吸入器，改派他人接手迎風的活', effects: { warmth: 5, order: 2 }, feedback: '小安呼吸很快平穩下來，連聲道謝。' }] },
+        { id: 'f_m3', title: '月夜熄燈與莊園安寧', scene: 'manor_night', paragraphs: ['夜深了，Ezra 巡完最後一圈，確認醫療團隊聯繫線路暢通、所有圍場門禁上鎖。'], choices: [{ text: '回到值班室用前臂壓住執勤簿，安靜結束今天', effects: { composure: 4, devotion: 3 }, feedback: '夜風平靜，明天又是安穩的一天。' }] }
+      ]
+    };
+
+    /* =========================================================================
+       7. STATE, TIMERS & STORAGE (AUTO-SAVE + 3 SLOTS + UTF-8 SAFE BASE64)
+       ========================================================================= */
+    const AUTO_KEY = 'ezra_northwind_dual_auto';
+    const SLOT_PREFIX = 'ezra_northwind_dual_slot_';
+    const SPEEDS = [
+      { label: '慢讀 (2.6s)', ms: 2600 },
+      { label: '適中 (1.6s)', ms: 1600 },
+      { label: '較快 (0.9s)', ms: 900 }
+    ];
+
+    let timelineSteps = [];
+    let timelineTimer = null;
+    let userScrolledUp = false;
+    let sceneCollapsed = false;
+    let pendingKeepsake = null;
+
+    let state = {
+      mode: 'timeline', // 'timeline' | 'duty' | 'free'
+      timelineIdx: 0,
+      timelineLog: [],
+      timelineWaitingChoice: false,
+      timelineFinished: false,
+      timelinePlaying: true,
+      speedIdx: 1,
+      currentDutyNode: 'duty_1',
+      stats: { temper: 74, stubborn: 76, stamina: 68, warmth: 55, composure: 55, order: 55, devotion: 65 },
+      keepsakes: [],
+      unlockedEndings: [],
+      freeUnlocked: false,
+      freeDay: '週一',
+      freeZone: 'shark',
+      freeEventId: 'f_s1',
+      freeFeedback: '',
+      seenFreeEvents: [],
+      freeDaysCount: 1
+    };
+
+    function clearAllTimers() {
+      if (timelineTimer) {
+        clearTimeout(timelineTimer);
+        timelineTimer = null;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('global-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2300);
+    }
+
+    function autoSave() {
+      try { localStorage.setItem(AUTO_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function hasAutoSave() {
+      try {
+        const raw = localStorage.getItem(AUTO_KEY);
+        if (!raw) return false;
+        const p = JSON.parse(raw);
+        return !!(p && p.mode);
+      } catch (e) { return false; }
+    }
+
+    function loadAutoSave() {
+      try {
+        const raw = localStorage.getItem(AUTO_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.mode) {
+            state = { ...state, ...p, stats: { ...state.stats, ...(p.stats || {}) } };
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function saveToSlot(n) {
+      try {
+        const label = state.mode === 'timeline'
+          ? `回憶篇（${timelineSteps[Math.max(0, state.timelineIdx - 1)]?.age || '0 歲'}）`
+          : state.mode === 'free'
+            ? `自由執勤（${state.freeDay}・第 ${state.freeDaysCount} 天）`
+            : (DUTY_NODES[state.currentDutyNode]?.heading || '莊園執勤');
+        const payload = { ...state, slotLabel: label, savedAt: new Date().toLocaleString('zh-Hant') };
+        localStorage.setItem(SLOT_PREFIX + n, JSON.stringify(payload));
+        showToast(`已儲存至存檔槽 ${n}`);
+        openModal('saves');
+      } catch (e) { showToast('存檔失敗'); }
+    }
+
+    function loadFromSlot(n) {
+      try {
+        const raw = localStorage.getItem(SLOT_PREFIX + n);
+        if (!raw) return showToast(`存檔槽 ${n} 目前為空`);
+        const p = JSON.parse(raw);
+        if (p && p.mode) {
+          clearAllTimers();
+          state = { ...state, ...p, stats: { ...state.stats, ...(p.stats || {}) } };
+          autoSave();
+          closeModal();
+          resumeCurrentState();
+          showToast(`已讀取存檔槽 ${n}`);
+        }
+      } catch (e) { showToast('讀取失敗'); }
+    }
+
+    function exportSaveCode() {
+      try {
+        const code = utf8ToBase64(JSON.stringify(state));
+        const ta = document.getElementById('save-code-box');
+        if (ta) {
+          ta.value = code;
+          ta.select();
+          document.execCommand('copy');
+          showToast('存檔碼已匯出並複製');
+        }
+      } catch (e) { showToast('匯出失敗'); }
+    }
+
+    function importSaveCode() {
+      const ta = document.getElementById('save-code-box');
+      if (!ta || !ta.value.trim()) return showToast('請先貼上存檔碼');
+      try {
+        const p = JSON.parse(base64ToUtf8(ta.value.trim()));
+        if (p && p.mode) {
+          clearAllTimers();
+          state = { ...state, ...p, stats: { ...state.stats, ...(p.stats || {}) } };
+          autoSave();
+          closeModal();
+          resumeCurrentState();
+          showToast('存檔碼匯入成功');
+        } else { showToast('無效的存檔碼'); }
+      } catch (e) { showToast('解析存檔碼失敗'); }
+    }
+
+    /* =========================================================================
+       8. UI HELPERS: STATS, SCENE BANNER, KEEPSAKES
+       ========================================================================= */
+    function toggleSceneBanner() {
+      sceneCollapsed = !sceneCollapsed;
+      document.getElementById('scene-wrapper').classList.toggle('hidden', sceneCollapsed);
+      document.getElementById('scene-collapsed-bar').classList.toggle('hidden', !sceneCollapsed);
+    }
+
+    function updateScene(sceneKey, titleText) {
+      document.getElementById('scene-svg').innerHTML = renderSceneSVG(sceneKey);
+      document.getElementById('scene-title').textContent = titleText;
+      document.getElementById('scene-title-mini').textContent = `場景：${titleText}`;
+      applySoundscape(sceneKey);
+    }
+
+    function renderStats(phase) {
+      const el = document.getElementById('stats-bar');
+      const items = phase === 'youth'
+        ? [
+            { label: '烈性', val: state.stats.temper, col: 'bg-[#a64238]' },
+            { label: '固執', val: state.stats.stubborn, col: 'bg-[#b8823c]' },
+            { label: '體魄', val: state.stats.stamina, col: 'bg-[#3b6e5c]' }
+          ]
+        : [
+            { label: '溫柔體貼', val: state.stats.warmth, col: 'bg-[#c48b59]' },
+            { label: '穩重閱歷', val: state.stats.composure, col: 'bg-[#3b6e5c]' },
+            { label: '園林秩序', val: state.stats.order, col: 'bg-[#4895b5]' },
+            { label: '奉獻之心', val: state.stats.devotion, col: 'bg-[#b89554]' }
+          ];
+      el.className = phase === 'youth' ? 'grid grid-cols-3 gap-1.5 mb-2.5' : 'grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2.5';
+      el.innerHTML = items.map(it => {
+        const v = Math.max(0, Math.min(100, it.val));
+        return `
+          <div class="bg-[#1c2e28] border border-[#b89554]/25 rounded-lg px-2 py-1.5">
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-[#ede7db]/90 whitespace-nowrap">${it.label}</span>
+              <span class="text-[#d6b67c] font-semibold">${v}</span>
+            </div>
+            <div class="w-full h-1.5 bg-black/40 rounded-full overflow-hidden">
+              <div class="${it.col} h-full rounded-full transition-all duration-500" style="width:${v}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyEffects(eff) {
+      if (!eff) return '';
+      const labels = { temper: '烈性', stubborn: '固執', stamina: '體魄', warmth: '溫柔體貼', composure: '穩重閱歷', order: '園林秩序', devotion: '奉獻之心' };
+      const tags = [];
+      for (const [k, v] of Object.entries(eff)) {
+        if (typeof state.stats[k] === 'number') {
+          state.stats[k] = Math.max(0, Math.min(100, state.stats[k] + v));
+          tags.push(`${labels[k]} ${v > 0 ? '+' + v : v}`);
+        }
+      }
+      return tags.join('・');
+    }
+
+    function unlockKeepsake(id) {
+      if (!id || !KEEPSAKES[id]) return null;
+      if (!state.keepsakes.includes(id)) {
+        state.keepsakes.push(id);
+        return KEEPSAKES[id];
+      }
+      return null;
+    }
+
+    /* =========================================================================
+       9. PHASE 1 ENGINE: AUTO TIMELINE
+       ========================================================================= */
+    function handleTimelineScroll() {
+      const box = document.getElementById('timeline-scroll');
+      const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 36;
+      userScrolledUp = !nearBottom;
+      document.getElementById('btn-scroll-bottom').classList.toggle('hidden', nearBottom);
+    }
+
+    function scrollTimelineToBottom(force = false) {
+      if (force) userScrolledUp = false;
+      if (userScrolledUp) return;
+      const box = document.getElementById('timeline-scroll');
+      box.scrollTop = box.scrollHeight;
+      document.getElementById('btn-scroll-bottom').classList.add('hidden');
+    }
+
+    function renderTimelineLogDOM() {
+      const box = document.getElementById('timeline-scroll');
+      box.innerHTML = state.timelineLog.map(item => `
+        <div class="timeline-item ${item.isTurning ? 'is-turning' : ''}">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="text-xs font-bold text-[#1c2e28] bg-[#b89554]/20 px-2 py-0.5 rounded">${item.age}</span>
+            ${item.deltaText ? `<span class="text-[10px] text-[#58625d]">${item.deltaText}</span>` : ''}
+          </div>
+          <p class="text-[14px] sm:text-[15px] leading-relaxed text-[#242c28] ${item.isResult ? 'italic text-[#3b4742]' : ''}">${item.text}</p>
+        </div>
+      `).join('');
+      document.getElementById('timeline-keepsake-count').textContent = `珍藏：${state.keepsakes.length} / 8`;
+      scrollTimelineToBottom(false);
+    }
+
+    function updatePlaybackButtons() {
+      const pp = document.getElementById('btn-play-pause');
+      const sp = document.getElementById('btn-speed');
+      const nx = document.getElementById('btn-step-next');
+      const controls = document.getElementById('timeline-controls');
+
+      if (state.timelineFinished) {
+        controls.classList.add('hidden');
+        return;
+      }
+      controls.classList.remove('hidden');
+      pp.textContent = state.timelinePlaying ? '⏸ 暫停' : '▶ 繼續';
+      pp.disabled = state.timelineWaitingChoice;
+      sp.textContent = `速度：${SPEEDS[state.speedIdx].label}`;
+      nx.disabled = state.timelineWaitingChoice;
+    }
+
+    function scheduleNextTimelineStep() {
+      clearAllTimers();
+      if (state.mode !== 'timeline' || !state.timelinePlaying || state.timelineWaitingChoice || state.timelineFinished) return;
+      timelineTimer = setTimeout(() => {
+        advanceTimelineStep();
+      }, SPEEDS[state.speedIdx].ms);
+    }
+
+    function advanceTimelineStep() {
+      clearAllTimers();
+      if (state.timelineIdx >= timelineSteps.length) return;
+      const step = timelineSteps[state.timelineIdx];
+      state.timelineIdx += 1;
+
+      if (step.transitionStats) {
+        // Inherit mature stats naturally from youth stats
+        state.stats.composure = Math.min(85, Math.max(50, Math.round(52 + (100 - state.stats.temper) * 0.15 + state.stats.stamina * 0.12)));
+        state.stats.warmth = Math.min(85, Math.max(50, state.stats.warmth));
+      }
+
+      const deltaText = applyEffects(step.delta);
+      state.timelineLog.push({
+        age: step.age,
+        text: step.text,
+        deltaText,
+        isTurning: !!step.isTurning
+      });
+
+      document.getElementById('era-badge').textContent = `${step.age}・回憶篇`;
+      updateScene(step.scene, step.sceneTitle);
+      renderStats(step.phase);
+      renderTimelineLogDOM();
+
+      const actionArea = document.getElementById('timeline-action-area');
+      actionArea.innerHTML = '';
+
+      if (step.choices) {
+        state.timelineWaitingChoice = true;
+        actionArea.innerHTML = step.choices.map((c, idx) => `
+          <button onclick="pickTimelineChoice(${idx})" class="choice-btn w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2 fade-in">
+            <span>${c.text}</span><span class="text-[#d6b67c] shrink-0">→</span>
+          </button>
+        `).join('');
+      } else if (step.isEndOfTimeline) {
+        state.timelineFinished = true;
+        state.timelinePlaying = false;
+        unlockKeepsake('dutybook');
+        document.getElementById('timeline-keepsake-count').textContent = `珍藏：${state.keepsakes.length} / 8`;
+        actionArea.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-[#1c2e28] border border-[#b89554]/60 text-center space-y-2.5 fade-in">
+            <p class="text-xs sm:text-sm text-[#f7f2e6]">回憶走到今天清晨便停住了——他還好好活著，莊園的新一天正要開始。</p>
+            <button onclick="enterManualDutyPhase()" class="choice-btn w-full py-3 px-4 rounded-xl text-sm font-bold tracking-wider">
+              闔上回憶，開始今日執勤（手動模式） →
+            </button>
+          </div>
+        `;
+      } else {
+        scheduleNextTimelineStep();
+      }
+
+      updatePlaybackButtons();
+      autoSave();
+    }
+
+    function pickTimelineChoice(idx) {
+      const step = timelineSteps[state.timelineIdx - 1];
+      if (!step || !step.choices || !step.choices[idx]) return;
+      const c = step.choices[idx];
+      const deltaText = applyEffects(c.effects);
+      let unlocked = null;
+      if (c.unlock) unlocked = unlockKeepsake(c.unlock);
+
+      state.timelineLog.push({
+        age: `${step.age}・選擇`,
+        text: c.result + (unlocked ? `（收錄珍藏：《${unlocked.name}》）` : ''),
+        deltaText,
+        isResult: true
+      });
+
+      state.timelineWaitingChoice = false;
+      document.getElementById('timeline-action-area').innerHTML = '';
+      renderStats(step.phase);
+      renderTimelineLogDOM();
+      updatePlaybackButtons();
+      autoSave();
+      scheduleNextTimelineStep();
+    }
+
+    function toggleTimelinePlay() {
+      if (state.timelineWaitingChoice || state.timelineFinished) return;
+      state.timelinePlaying = !state.timelinePlaying;
+      updatePlaybackButtons();
+      if (state.timelinePlaying) scheduleNextTimelineStep();
+      else clearAllTimers();
+      autoSave();
+    }
+
+    function cycleSpeed() {
+      state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+      updatePlaybackButtons();
+      if (state.timelinePlaying && !state.timelineWaitingChoice) scheduleNextTimelineStep();
+      autoSave();
+    }
+
+    function stepTimelineManual() {
+      if (state.timelineWaitingChoice || state.timelineFinished) return;
+      advanceTimelineStep();
+    }
+
+    /* =========================================================================
+       10. PHASE 2 & 3 ENGINE: MANUAL DUTY & FREE DUTY
+       ========================================================================= */
+    function enterManualDutyPhase() {
+      clearAllTimers();
+      state.mode = 'duty';
+      state.currentDutyNode = 'duty_1';
+      autoSave();
+      showManualView();
+      renderDutyNode('duty_1');
+    }
+
+    function showTimelineView() {
+      document.getElementById('timeline-view').classList.remove('hidden');
+      document.getElementById('timeline-view').classList.add('flex');
+      document.getElementById('manual-view').classList.add('hidden');
+      document.getElementById('manual-view').classList.remove('flex');
+      document.getElementById('phase-pill').textContent = '回憶篇・自動';
+    }
+
+    function showManualView() {
+      document.getElementById('timeline-view').classList.add('hidden');
+      document.getElementById('timeline-view').classList.remove('flex');
+      document.getElementById('manual-view').classList.remove('hidden');
+      document.getElementById('manual-view').classList.add('flex');
+      document.getElementById('phase-pill').textContent = state.mode === 'free' ? '自由執勤' : '現在篇・手動';
+    }
+
+    function formatParagraphs(list) {
+      return list.map(p => {
+        if (typeof p === 'object' && p.type === 'monologue') return `<div class="monologue">${p.text}</div>`;
+        if (typeof p === 'object' && p.type === 'quote') return `<div class="ezra-quote">${p.text}</div>`;
+        return `<p>${p}</p>`;
+      }).join('');
+    }
+
+    function resolveEnding() {
+      const { warmth, order, devotion } = state.stats;
+      const maxVal = Math.max(warmth, order, devotion);
+      if (devotion >= 90 && devotion === maxVal) return 'ending_loyalty';
+      if (order >= 88 && order === maxVal) return 'ending_order';
+      if (warmth >= 88 && warmth === maxVal) return 'ending_roof';
+      return 'ending_poem';
+    }
+
+    function renderDutyNode(key) {
+      if (key === 'ending_router') key = resolveEnding();
+      const node = DUTY_NODES[key];
+      if (!node) return;
+
+      state.mode = 'duty';
+      state.currentDutyNode = key;
+      if (node.isEnding) {
+        state.freeUnlocked = true;
+        if (!state.unlockedEndings.includes(key)) state.unlockedEndings.push(key);
+      }
+      autoSave();
+
+      document.getElementById('era-badge').textContent = node.era;
+      updateScene(node.scene, node.sceneTitle);
+      renderStats('present');
+      document.getElementById('manual-heading').textContent = node.heading;
+      document.getElementById('manual-keepsake-count').textContent = `珍藏：${state.keepsakes.length} / 8`;
+      document.getElementById('manual-story').innerHTML = formatParagraphs(node.paragraphs);
+
+      const kb = document.getElementById('keepsake-banner');
+      if (pendingKeepsake) {
+        document.getElementById('keepsake-banner-text').textContent = `《${pendingKeepsake.name}》`;
+        kb.classList.remove('hidden');
+        pendingKeepsake = null;
+      } else {
+        kb.classList.add('hidden');
+      }
+
+      const choicesEl = document.getElementById('manual-choices');
+      if (node.isEnding) {
+        choicesEl.innerHTML = `
+          <div class="bg-[#1c2e28]/10 border border-[#b89554]/45 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#1c2e28]">回憶錄結算</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#1c2e28] text-[#d6b67c] text-xs font-bold">${node.endingBadge}</span>
+            </div>
+            <p class="text-xs text-[#424d48]">已收錄珍藏：<strong>${state.keepsakes.length} / 8</strong>　｜　已解鎖結局：<strong>${state.unlockedEndings.length} / 4</strong></p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button onclick="enterFreeDuty()" class="choice-btn py-2.5 px-3 rounded-xl text-xs font-semibold">🌿 自由執勤模式</button>
+              <button onclick="openKeepsakesModal()" class="choice-btn py-2.5 px-3 rounded-xl text-xs font-semibold">🗝️ 查看珍藏匣</button>
+              <button onclick="startNewGame(true)" class="choice-btn py-2.5 px-3 rounded-xl text-xs font-semibold">📖 重閱回憶錄</button>
+            </div>
+          </div>
+        `;
+      } else {
+        choicesEl.innerHTML = node.choices.map((c, idx) => `
+          <button onclick="pickDutyChoice(${idx})" class="choice-btn w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2">
+            <span>${c.text}</span><span class="text-[#d6b67c] shrink-0">→</span>
+          </button>
+        `).join('');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pickDutyChoice(idx) {
+      const node = DUTY_NODES[state.currentDutyNode];
+      if (!node || !node.choices || !node.choices[idx]) return;
+      const c = node.choices[idx];
+      applyEffects(c.effects);
+      if (c.unlock) pendingKeepsake = unlockKeepsake(c.unlock);
+      renderDutyNode(c.next);
+    }
+
+    /* --- FREE DUTY --- */
+    function enterFreeDuty() {
+      clearAllTimers();
+      state.mode = 'free';
+      state.freeUnlocked = true;
+      state.freeFeedback = '';
+      autoSave();
+      showManualView();
+      renderFreeDuty();
+    }
+
+    function pickZoneEvent(zoneId) {
+      const pool = FREE_EVENTS[zoneId] || FREE_EVENTS.shark;
+      const unseen = pool.filter(e => !state.seenFreeEvents.includes(e.id));
+      const list = unseen.length > 0 ? unseen : pool;
+      const picked = list[Math.floor(Math.random() * list.length)];
+      state.freeZone = zoneId;
+      state.freeEventId = picked.id;
+      state.freeFeedback = '';
+      autoSave();
+      renderFreeDuty();
+    }
+
+    function selectFreeDay(day) {
+      state.freeDay = day;
+      state.freeFeedback = '';
+      autoSave();
+      renderFreeDuty();
+    }
+
+    function pickFreeChoice(idx) {
+      const pool = FREE_EVENTS[state.freeZone] || FREE_EVENTS.shark;
+      const ev = pool.find(e => e.id === state.freeEventId) || pool[0];
+      const c = ev.choices[idx];
+      if (!c) return;
+      applyEffects(c.effects);
+      if (!state.seenFreeEvents.includes(ev.id)) state.seenFreeEvents.push(ev.id);
+      state.freeDaysCount += 1;
+      state.freeFeedback = c.feedback;
+      autoSave();
+      renderFreeDuty();
+    }
+
+    function renderFreeDuty() {
+      const pool = FREE_EVENTS[state.freeZone] || FREE_EVENTS.shark;
+      const ev = pool.find(e => e.id === state.freeEventId) || pool[0];
+
+      document.getElementById('phase-pill').textContent = '自由執勤';
+      document.getElementById('era-badge').textContent = `65 歲・${state.freeDay}（第 ${state.freeDaysCount} 天）`;
+      updateScene(ev.scene, `${state.freeDay}・${ev.title}`);
+      renderStats('present');
+      document.getElementById('manual-heading').textContent = `${state.freeDay}｜${ev.title}`;
+      document.getElementById('manual-keepsake-count').textContent = `事件：${state.seenFreeEvents.length} / 12`;
+      document.getElementById('keepsake-banner').classList.add('hidden');
+
+      let html = `<div class="text-xs px-3 py-2 rounded-lg bg-[#1c2e28]/10 border border-[#b89554]/35 text-[#1c2e28] font-semibold">${DAY_SCHEDULES[state.freeDay]}</div>`;
+      html += formatParagraphs(ev.paragraphs);
+      if (state.freeFeedback) html += `<div class="monologue">【執勤紀錄】${state.freeFeedback}</div>`;
+      document.getElementById('manual-story').innerHTML = html;
+
+      const days = ['週一', '週二', '週三', '週四', '週五', '週六'];
+      const actionHtml = state.freeFeedback
+        ? `<button onclick="pickZoneEvent(state.freeZone)" class="choice-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold">🎲 繼續巡視此區</button>`
+        : ev.choices.map((c, idx) => `<button onclick="pickFreeChoice(${idx})" class="choice-btn w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2"><span>${c.text}</span><span class="text-[#d6b67c] shrink-0">→</span></button>`).join('');
+
+      document.getElementById('manual-choices').innerHTML = `
+        <div class="space-y-3">
+          ${actionHtml}
+          <div class="pt-3 border-t border-[#b89554]/30 space-y-2">
+            <div class="text-[11px] font-bold text-[#1c2e28]">切換執勤星期：</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${days.map(d => `<button onclick="selectFreeDay('${d}')" class="px-2.5 py-1.5 rounded-lg text-xs border transition ${state.freeDay===d ? 'bg-[#1c2e28] text-[#d6b67c] border-[#b89554] font-bold' : 'bg-[#1f332c] text-[#ede7db] border-white/15'}">${d}</button>`).join('')}
+            </div>
+            <div class="text-[11px] font-bold text-[#1c2e28] pt-1">前往巡視區域：</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${FREE_ZONES.map(z => `<button onclick="pickZoneEvent('${z.id}')" class="px-2.5 py-1.5 rounded-lg text-xs border transition ${state.freeZone===z.id ? 'bg-[#1c2e28] text-[#d6b67c] border-[#b89554] font-bold' : 'bg-[#1f332c] text-[#ede7db] border-white/15'}">${z.label}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       11. NAVIGATION & LIFECYCLE
+       ========================================================================= */
+    function refreshTitleButtons() {
+      document.getElementById('btn-title-continue').classList.toggle('hidden', !hasAutoSave());
+      document.getElementById('btn-title-free').classList.toggle('hidden', !state.freeUnlocked);
+    }
+
+    function enterGameScreen() {
+      document.getElementById('title-screen').classList.add('hidden');
+      const g = document.getElementById('game-screen');
+      g.classList.remove('hidden');
+      g.classList.add('flex');
+    }
+
+    function returnToTitle() {
+      clearAllTimers();
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('flex');
+      document.getElementById('title-screen').classList.remove('hidden');
+      refreshTitleButtons();
+    }
+
+    function startNewGame(keepCollection = true) {
+      clearAllTimers();
+      timelineSteps = buildTimelineSteps();
+      const k = keepCollection ? [...state.keepsakes] : [];
+      const e = keepCollection ? [...state.unlockedEndings] : [];
+      const fu = keepCollection ? state.freeUnlocked : false;
+      state = {
+        mode: 'timeline',
+        timelineIdx: 0,
+        timelineLog: [],
+        timelineWaitingChoice: false,
+        timelineFinished: false,
+        timelinePlaying: true,
+        speedIdx: 1,
+        currentDutyNode: 'duty_1',
+        stats: { temper: 74, stubborn: 76, stamina: 68, warmth: 55, composure: 55, order: 55, devotion: 65 },
+        keepsakes: k,
+        unlockedEndings: e,
+        freeUnlocked: fu,
+        freeDay: '週一',
+        freeZone: 'shark',
+        freeEventId: 'f_s1',
+        freeFeedback: '',
+        seenFreeEvents: [],
+        freeDaysCount: 1
+      };
+      autoSave();
+      closeModal();
+      enterGameScreen();
+      showTimelineView();
+      advanceTimelineStep();
+    }
+
+    function resumeCurrentState() {
+      enterGameScreen();
+      if (state.mode === 'timeline') {
+        if (!timelineSteps.length) timelineSteps = buildTimelineSteps();
+        showTimelineView();
+        const lastStep = timelineSteps[Math.max(0, state.timelineIdx - 1)] || timelineSteps[0];
+        document.getElementById('era-badge').textContent = `${lastStep.age}・回憶篇`;
+        updateScene(lastStep.scene, lastStep.sceneTitle);
+        renderStats(lastStep.phase);
+        renderTimelineLogDOM();
+
+        const actionArea = document.getElementById('timeline-action-area');
+        actionArea.innerHTML = '';
+        if (state.timelineWaitingChoice && lastStep.choices) {
+          actionArea.innerHTML = lastStep.choices.map((c, idx) => `
+            <button onclick="pickTimelineChoice(${idx})" class="choice-btn w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-between gap-2">
+              <span>${c.text}</span><span class="text-[#d6b67c] shrink-0">→</span>
+            </button>
+          `).join('');
+        } else if (state.timelineFinished) {
+          actionArea.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-[#1c2e28] border border-[#b89554]/60 text-center space-y-2.5">
+              <p class="text-xs sm:text-sm text-[#f7f2e6]">回憶走到今天清晨便停住了——他還好好活著，莊園的新一天正要開始。</p>
+              <button onclick="enterManualDutyPhase()" class="choice-btn w-full py-3 px-4 rounded-xl text-sm font-bold">
+                闔上回憶，開始今日執勤（手動模式） →
+              </button>
+            </div>
+          `;
+        } else {
+          scheduleNextTimelineStep();
+        }
+        updatePlaybackButtons();
+      } else if (state.mode === 'duty') {
+        showManualView();
+        renderDutyNode(state.currentDutyNode);
+      } else {
+        showManualView();
+        renderFreeDuty();
+      }
+    }
+
+    function continueAutoSave() {
+      if (loadAutoSave()) resumeCurrentState();
+      else startNewGame(false);
+    }
+
+    function openFreeDutyFromTitle() {
+      loadAutoSave();
+      enterGameScreen();
+      enterFreeDuty();
+    }
+
+    /* =========================================================================
+       12. MODALS: 5-TAB ESTATE MANUAL & SAVES
+       ========================================================================= */
+    let currentTab = 'dossier';
+
+    function openKeepsakesModal() {
+      currentTab = 'keepsakes';
+      openModal('manual');
+    }
+
+    function openModal(type) {
+      const overlay = document.getElementById('modal-overlay');
+      const title = document.getElementById('modal-title');
+      const tabs = document.getElementById('modal-tabs');
+      const body = document.getElementById('modal-body');
+
+      tabs.classList.add('hidden');
+      tabs.innerHTML = '';
+
+      if (type === 'manual') {
+        title.textContent = '📘 莊園手冊';
+        tabs.classList.remove('hidden');
+        renderManualTab(currentTab);
+      } else if (type === 'saves') {
+        title.textContent = '💾 存檔與備份';
+        const slotsHTML = [1, 2, 3].map(n => {
+          let meta = '空槽位';
+          try {
+            const raw = localStorage.getItem(SLOT_PREFIX + n);
+            if (raw) {
+              const p = JSON.parse(raw);
+              meta = `${p.slotLabel || '已存檔'}｜${p.savedAt || ''}`;
+            }
+          } catch (e) {}
+          return `
+            <div class="p-3 rounded-xl bg-black/25 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#d6b67c]">存檔槽 ${n}</div>
+                <div class="text-[11px] text-[#ede7db]/75 break-all">${meta}</div>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="saveToSlot(${n})" class="px-3 py-1.5 rounded-lg bg-[#1c2e28] border border-[#b89554]/50 text-xs">儲存</button>
+                <button onclick="loadFromSlot(${n})" class="px-3 py-1.5 rounded-lg bg-[#22352f] border border-white/20 text-xs">讀取</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div class="space-y-2">${slotsHTML}</div>
+          <div class="pt-3 border-t border-white/10 space-y-2">
+            <div class="text-xs font-bold text-[#d6b67c]">存檔碼匯出／匯入（UTF-8 安全編碼）</div>
+            <textarea id="save-code-box" rows="2" placeholder="點擊匯出取得存檔碼，或貼上後匯入" class="w-full rounded-lg bg-black/40 border border-white/15 p-2 text-xs text-[#ede7db] focus:outline-none focus:border-[#b89554]"></textarea>
+            <div class="flex gap-2">
+              <button onclick="exportSaveCode()" class="choice-btn flex-1 py-2 rounded-lg text-xs">📤 匯出並複製</button>
+              <button onclick="importSaveCode()" class="choice-btn flex-1 py-2 rounded-lg text-xs">📥 匯入存檔碼</button>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex gap-2">
+            <button onclick="startNewGame(true)" class="choice-btn flex-1 py-2 rounded-lg text-xs">🔄 重玩（保留珍藏）</button>
+            <button onclick="startNewGame(false)" class="flex-1 py-2 rounded-lg text-xs border border-red-900/60 bg-red-950/35 text-red-200">🗑️ 清除全部進度</button>
+          </div>
+        `;
+      }
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function renderManualTab(tab) {
+      currentTab = tab;
+      const tabs = document.getElementById('modal-tabs');
+      const body = document.getElementById('modal-body');
+      const list = [
+        { id: 'dossier', label: '人物檔案' },
+        { id: 'beasts', label: '猛獸名錄(17)' },
+        { id: 'schedule', label: '餵食時間表' },
+        { id: 'rules', label: '安全與權限' },
+        { id: 'keepsakes', label: `回憶珍藏匣(${state.keepsakes.length}/8)` }
+      ];
+      tabs.innerHTML = list.map(t => `<button onclick="renderManualTab('${t.id}')" class="tab-btn pb-2 whitespace-nowrap ${t.id===tab?'active':''}">${t.label}</button>`).join('');
+
+      if (tab === 'dossier') {
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-black/25 border border-[#b89554]/35 space-y-1">
+            <div class="font-bold text-[#d6b67c]">🪖 Ezra Miller（65歲・莊園管家）</div>
+            <p class="text-xs text-[#ede7db]/90">在莊園工作滿十年，健在。整齊制服、單邊眼鏡、灰白色長髮、寬厚結實且飽滿的脂飽肌身材、身上多處舊疤、<strong>無雙手</strong>（以前臂護套感應通行卡、手肘操作加重投餵撥桿）。父母為北愛爾蘭人，年輕時脾氣火爆且十分頑固，戰火失手退伍後歷經二十餘年磨礪，如今是成熟穩重、溫柔體貼的「男媽媽」。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-black/25 border border-white/15 space-y-1">
+            <div class="font-bold text-[#f7f2e6]">🕊️ Claribelle（C小姐・莊園主人）</div>
+            <p class="text-xs text-[#ede7db]/90">收留了許多外界不要的老弱病殘員工。通常在黃昏時分獨自待在巨型大白鯊生態缸前，除非主動要求協助，否則所有員工皆須退至 10 公尺外。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-black/25 border border-[#4895b5]/35 space-y-1">
+            <div class="font-bold text-[#89cde6]">💼 Gia Moore（27歲・C小姐的小秘書）</div>
+            <p class="text-xs text-[#ede7db]/90">任職五年多。粉色短髮、戴眼鏡、商務西裝、藍眼睛、身形修長。苦命打工人、老實好欺負、帶點呆但<strong>幸運值 MAX</strong>。常在匯報工作時被科莫多巨蜥咬破褲子卻毫髮無傷。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-black/25 border border-white/15 space-y-1">
+            <div class="font-bold text-[#dcd5c7]">🏡 莊園老弱病殘同僚群像</div>
+            <p class="text-xs text-[#ede7db]/85">• <strong>老喬治</strong>：耳背的老園工。<br>• <strong>老湯姆</strong>：缺了一條腿的退休機修工。<br>• <strong>小安</strong>：有氣喘的年輕清潔工，各區值班室皆備有吸入器。<br>• <strong>瑪莎廚娘</strong>：膝蓋積水，廚藝極佳。</p>
+          </div>
+        `;
+      } else if (tab === 'beasts') {
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">` + BEASTS.map(b => `
+          <div class="p-2.5 rounded-xl bg-black/25 border border-white/10">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="font-bold text-[#d6b67c]">${b.code} ${b.name}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#1c2e28] text-[#a9d6cc] shrink-0">${b.type}</span>
+            </div>
+            <p class="text-xs text-[#ede7db]/85">${b.desc}</p>
+          </div>
+        `).join('') + `</div>`;
+      } else if (tab === 'schedule') {
+        body.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse min-w-[440px]">
+              <thead>
+                <tr class="border-b border-[#b89554]/40 text-[#d6b67c]">
+                  <th class="py-2 pr-2">生物類別</th><th class="py-2 pr-2">餵食時間</th><th class="py-2 pr-2">飼料種類</th><th class="py-2">注意事項</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-[#ede7db]/90">
+                <tr><td class="py-2 pr-2 font-semibold">🐊 尼羅鱷<br>(C-03 至 C-10)</td><td class="py-2 pr-2">每週二、六<br>10:00 AM</td><td class="py-2 pr-2">整隻肉雞、豬腿肉</td><td class="py-2">留意 Brutus (C-03) 地盤意識，確保弱勢個體進食；C-05~10 不喜歡長太醜的人餵食。</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">🐍 森蚺<br>(A-01 Basilisk)</td><td class="py-2 pr-2">每兩週(週三)<br>14:00 PM</td><td class="py-2 pr-2">大型齧齒類、鹿肉塊</td><td class="py-2">進食後 <strong>48 小時內嚴禁任何人進入生態溫室</strong>，避免受驚反芻。</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">🦈 鯊魚<br>(S-01 至 S-05)</td><td class="py-2 pr-2">每日<br>09:00 &amp; 17:00</td><td class="py-2 pr-2">新鮮海魚、魷魚、強化營養劑</td><td class="py-2">Jaws (S-01) 單獨投餵；Neptune (S-02) 由 Ezra 餵食；Triton (S-03) 留意衝撞且需美女餵食。</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">🦎 科莫多巨蜥<br>(K-01 Ozymandias)</td><td class="py-2 pr-2">每週一、四<br>11:00 AM</td><td class="py-2 pr-2">帶骨生肉、內臟</td><td class="py-2">極度危險！防範逃逸，Gia 秘書匯報工作時需確保巨蜥已關入內室。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'rules') {
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-red-950/25 border border-red-900/50 space-y-1 text-xs">
+            <div class="font-bold text-red-300">🚨 緊急狀況處理</div>
+            <p>• 發現動物離開指定棲息地，立即按下園林入口處<strong>紅色警報器</strong>，撤離至<strong>安全屋</strong>。</p>
+            <p>• 意外受傷時，園林內備有<strong>抗毒血清</strong>（巨蜥唾液感染）及<strong>緊急止血包</strong>。</p>
+            <p>• 發生不受控制狀況時，第一時間撤離並聯繫<strong>莊園專屬醫療團隊</strong>。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#1c2e28]/50 border border-[#b89554]/30 space-y-1 text-xs">
+            <div class="font-bold text-[#d6b67c]">🔐 接近權限</div>
+            <p>• 除 C小姐與指定飼育員外，任何訪客或新進員工未經許可不得靠近圍欄 <strong>2 公尺</strong>以內。</p>
+            <p>• C小姐親自前往園林時，除非主動要求協助，否則所有員工需退至 <strong>10 公尺</strong>外。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-black/30 border-l-4 border-[#b89554] text-xs italic space-y-1">
+            <div class="font-bold text-[#d6b67c] not-italic">🔺 Ezra 的特別叮囑</div>
+            <p>「在這裡，牠們才是主人，而我們只是不請自來的擅闖者。」</p>
+            <p>「收起你的好奇心，這能讓你活得久一點。」</p>
+          </div>
+        `;
+      } else if (tab === 'keepsakes') {
+        body.innerHTML = Object.values(KEEPSAKES).map(k => {
+          const ok = state.keepsakes.includes(k.id);
+          return `
+            <div class="p-3 rounded-xl border ${ok ? 'border-[#b89554]/45 bg-black/25' : 'border-white/10 bg-black/15 opacity-65'}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold text-[#f7f2e6]">${ok ? `${k.icon} ${k.name}` : '🔒 尚未解鎖的珍藏'}</span>
+                <span class="text-[11px] text-[#d6b67c] shrink-0">${k.era}</span>
+              </div>
+              <p class="text-xs text-[#ede7db]/85">${ok ? k.desc : k.clue}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function closeModal() {
+      const o = document.getElementById('modal-overlay');
+      o.classList.add('hidden');
+      o.classList.remove('flex');
+    }
+
+    function closeModalBackdrop(e) {
+      if (e.target.id === 'modal-overlay') closeModal();
+    }
+
+    /* =========================================================================
+       13. INIT
+       ========================================================================= */
+    window.onload = function () {
+      document.getElementById('title-scene-svg').innerHTML = renderSceneSVG('cover_study');
+      timelineSteps = buildTimelineSteps();
+      loadAutoSave();
+      refreshTitleButtons();
+    };
+  </script>
+</body>
+</html>
